@@ -8,13 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="임규현 · 백엔드 개발자 포트폴리오">
 <meta property="og:description" content="실시간 웹 서비스부터 장비 통신까지, 원인을 끝까지 추적하는 백엔드 개발자">
+<script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav__in">
@@ -48,7 +50,7 @@
       </div>
     </div>
     <figure class="hero__photo">
-      <img src="assets/img/profile.jpg" alt="임규현 프로필 사진" width="300" height="300">
+      <span class="avatar"><img src="assets/img/profile.jpg" alt="임규현 프로필 사진" width="300" height="300"></span>
       <figcaption>전북 전주시 · 수도권·대전 근무 가능</figcaption>
     </figure>
   </div>
@@ -56,26 +58,30 @@
   <div class="wrap">
     <ul class="stats" aria-label="핵심 성과">
       <li>
-        <strong><span class="from">30%</span><span class="arrow" aria-hidden="true">→</span>99%</strong>
+        <strong><span class="from">30%</span><span class="arrow" aria-hidden="true">→</span><span class="num"><span data-count="99" data-from="30">99</span>%</span></strong>
         <span class="stats__label">설비 데이터 정합성</span>
         <span class="stats__src">H사 CIM · 상위 보고 로직 수정</span>
       </li>
       <li>
-        <strong><span class="from">5.9초</span><span class="arrow" aria-hidden="true">→</span>410ms</strong>
+        <strong><span class="from">5.9초</span><span class="arrow" aria-hidden="true">→</span><span class="num"><span data-count="410" data-from="5900">410</span>ms</span></strong>
         <span class="stats__label">95%ile 응답시간, 약 14배 개선</span>
         <span class="stats__src">Pet Daylight · Locust 부하 테스트</span>
       </li>
       <li>
-        <strong>700<small>여 건</small></strong>
+        <strong><span class="num"><span data-count="700">700</span></span><small>여 건</small></strong>
         <span class="stats__label">테스트 자동화</span>
         <span class="stats__src">PressureCare · 배포 전 회귀 차단</span>
       </li>
       <li>
-        <strong>98<small>%</small></strong>
+        <strong><span class="num"><span data-count="98">98</span></span><small>%</small></strong>
         <span class="stats__label">4xx 에러 감소</span>
         <span class="stats__src">Pet Daylight · JWT 자동 갱신 개선</span>
       </li>
     </ul>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track"><span>Spring Boot</span><span>Django REST Framework</span><span>C / C++</span><span>SECS/GEM</span><span>PostgreSQL</span><span>Redis</span><span>WebSocket</span><span>React</span><span>AWS EC2</span><span>Docker</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span><span>Locust</span><span>Spring Boot</span><span>Django REST Framework</span><span>C / C++</span><span>SECS/GEM</span><span>PostgreSQL</span><span>Redis</span><span>WebSocket</span><span>React</span><span>AWS EC2</span><span>Docker</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span><span>Locust</span></div>
   </div>
 </section>
 
@@ -615,8 +621,8 @@
       <p class="contact__sub">전북 전주시에 거주하며, 수도권·대전 근무가 가능합니다.</p>
     </div>
     <ul class="contact__list">
-      <li><span>Email</span><a href="mailto:thlim008@naver.com">thlim008@naver.com</a></li>
-      <li><span>GitHub</span><a href="https://github.com/thlim008" target="_blank" rel="noopener">github.com/thlim008</a></li>
+      <li><a href="mailto:thlim008@naver.com"><span>Email</span><b>thlim008@naver.com</b></a></li>
+      <li><a href="https://github.com/thlim008" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/thlim008</b></a></li>
     </ul>
   </div>
   <div class="wrap contact__foot">
@@ -625,26 +631,6 @@
   </div>
 </footer>
 
-<script>
-// 현재 보고 있는 섹션의 메뉴를 강조합니다.
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
-  var map = {};
-  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.removeAttribute('aria-current'); });
-      var a = map[e.target.id];
-      if (a) a.setAttribute('aria-current', 'true');
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  Object.keys(map).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) io.observe(el);
-  });
-})();
-</script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
