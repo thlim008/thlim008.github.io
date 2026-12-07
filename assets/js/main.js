@@ -1,4 +1,4 @@
-// 임규현 포트폴리오 — 스크롤 등장, 줄 단위 제목, 숫자 카운트, 메뉴
+// 임규현 포트폴리오 — 스크롤 등장, 줄 단위 제목, 숫자 카운트, 메뉴, 맨 위로 버튼
 (function () {
   'use strict';
 
@@ -16,7 +16,7 @@
     slice.call(document.querySelectorAll('.case')).forEach(function (c) {
       var no = c.querySelector('.case__no'), name = c.querySelector('.case__title');
       var label = (no ? no.textContent + ' — ' : '') + (name ? name.textContent : '');
-      var body = c.querySelector('.case__body'), more = c.querySelector('.more');
+      var body = c.querySelector('.case__cols'), more = c.querySelector('.more');
       if (body) body.setAttribute('data-title', label);
       if (more) more.setAttribute('data-title', label + ' · 성과 · 협업 · 배경');
     });
@@ -71,6 +71,7 @@
 
   // 2) 메뉴: 내려갈 땐 숨기고 올라올 땐 보이기
   var nav = document.querySelector('.nav');
+  var totop = document.querySelector('.totop');
   var lastY = window.scrollY || 0;
   var ticking = false;
   function onScroll() {
@@ -81,6 +82,7 @@
       if (y > 320 && y > lastY + 4) nav.classList.add('hide');
       else if (y < lastY - 4 || y <= 320) nav.classList.remove('hide');
     }
+    if (totop) totop.classList.toggle('show', y > window.innerHeight * 0.6);
     lastY = y;
   }
   window.addEventListener('scroll', function () {
