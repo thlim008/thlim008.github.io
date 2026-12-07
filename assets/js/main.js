@@ -8,7 +8,7 @@
   var slice = Array.prototype.slice;
 
   // 1) 스크롤하면 떠오르는 요소들
-  var REVEAL = '.hero__meta, .hero__foot, .num, .head__note, .case__head, .case__media, .case__lead, .case__cols > section, .more, .tbl, .stack__row, .contact__kicker, .contact__mail, .contact__grid > li, .lines';
+  var REVEAL = '.hero__meta, .ov__me, .ov__col, .head__note, .case__head, .case__media, .case__lead, .case__cols > section, .more, .tbl, .contact__kicker, .contact__mail, .contact__grid > li, .lines';
   var items = slice.call(document.querySelectorAll(REVEAL));
 
   function countUp(el, delay) {

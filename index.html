@@ -12,7 +12,7 @@
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -23,7 +23,6 @@
   <div class="wrap nav__in">
     <a class="nav__brand" href="#top">임규현<span>Lim Kyu Hyeon</span></a>
     <nav class="nav__links" aria-label="섹션 이동">
-      <a href="#stack">Stack</a>
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -33,73 +32,79 @@
 
 <main id="main">
 
-<!-- ───────── Hero ───────── -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <p class="hero__meta"><i class="dot"></i>Full-Stack Developer<span>수도권 · 대전 근무 가능</span></p>
-    <h1 class="display lines">
-      <span class="line line--dim"><span>실시간 웹 서비스부터</span></span>
-      <span class="line line--dim"><span>장비 통신까지,</span></span>
-      <span class="line"><span>원인을 끝까지 추적하는</span></span>
-      <span class="line"><span>풀스택 개발자 임규현.</span></span>
-    </h1>
-    <div class="hero__foot">
-      <figure class="hero__me">
+<!-- ───────── 첫 화면: 한눈에 보는 요약 ───────── -->
+<section class="ov" id="top">
+  <div class="wrap ov__in">
+    <div class="ov__top">
+      <div class="ov__lead">
+        <p class="hero__meta"><i class="dot"></i>Full-Stack Developer<span>수도권 · 대전 근무 가능</span></p>
+        <h1 class="display lines">
+          <span class="line line--dim"><span>실시간 웹 서비스부터 장비 통신까지,</span></span>
+          <span class="line"><span>원인을 끝까지 추적하는 풀스택 개발자 임규현.</span></span>
+        </h1>
+      </div>
+      <address class="ov__me">
         <img src="assets/img/profile-bw.jpg" alt="임규현 프로필 사진" width="374" height="531">
-        <figcaption><b>임규현</b>전북 전주시</figcaption>
-      </figure>
-      <p class="hero__intro">반도체·태양광 설비 통신(SECS/GEM)을 다루던 C/C++ 개발에서 출발해, 지금은 React 화면부터 Spring Boot·Django 서버까지 실시간 모니터링 서비스를 만들고 있습니다. 로그를 대조해 원인을 찾고, 재현 테스트로 다시 일어나지 않게 막는 방식으로 일합니다.</p>
-      <a class="hero__scroll" href="#numbers">Scroll<i aria-hidden="true"></i></a>
+        <div>
+          <b>임규현</b>
+          <span>전북 전주시</span>
+          <a href="mailto:thlim008@naver.com">thlim008@naver.com</a>
+          <a href="https://github.com/thlim008" target="_blank" rel="noopener">github.com/thlim008 ↗</a>
+        </div>
+      </address>
     </div>
-  </div>
-</section>
 
-<!-- ───────── Numbers ───────── -->
-<section class="numbers" id="numbers" aria-label="핵심 성과">
-  <ul class="wrap numbers__grid">
-    <li class="num">
-      <span class="num__from">30% →</span>
-      <strong><span data-count="99" data-from="30">99</span><small>%</small></strong>
-      <b>설비 데이터 정합성</b>
-      <span class="num__src">H사 CIM · 상위 보고 로직 수정</span>
-    </li>
-    <li class="num">
-      <span class="num__from">5.9초 →</span>
-      <strong><span data-count="410" data-from="5900">410</span><small>ms</small></strong>
-      <b>95%ile 응답시간, 약 14배 개선</b>
-      <span class="num__src">Pet Daylight · Locust 부하 테스트</span>
-    </li>
-    <li class="num">
-      <span class="num__from">테스트 자동화</span>
-      <strong><span data-count="700">700</span><small>+</small></strong>
-      <b>배포 전 회귀 차단</b>
-      <span class="num__src">PressureCare · 타입 검사 · 프론트 테스트</span>
-    </li>
-    <li class="num">
-      <span class="num__from">4xx 에러</span>
-      <strong><small>−</small><span data-count="98">98</span><small>%</small></strong>
-      <b>JWT 자동 갱신 로직 개선</b>
-      <span class="num__src">Pet Daylight · 프로덕션</span>
-    </li>
-  </ul>
-</section>
+    <div class="ov__grid">
+      <section class="ov__col ov__col--about">
+        <h2 class="ov__label">About</h2>
+        <p class="ov__intro">반도체·태양광 설비 통신(SECS/GEM)을 다루던 C/C++ 개발에서 출발해, 지금은 React 화면부터 Spring Boot·Django 서버까지 실시간 모니터링 서비스를 만들고 있습니다. 로그를 대조해 원인을 찾고, 재현 테스트로 다시 일어나지 않게 막는 방식으로 일합니다.</p>
+        <h2 class="ov__label ov__label--next">Career</h2>
+        <ul class="ov__career">
+          <li><time>2026.09 — 2026.11</time><p><strong>코어솔루션</strong><span>웹 풀스택 개발 인턴</span><small>요양병원 침상 모니터링 시스템 개발 · LLM 분석 챗봇 연동</small></p></li>
+          <li><time>2023.11 — 2025.05</time><p><strong>(주)게스</strong><span>응용 소프트웨어 개발자</span><small>C/C++ 기반 반도체 장비 CIM SW 개발 · 프로젝트 4건</small></p></li>
+          <li><time>2018.03 — 2024.02</time><p><strong>군산대학교</strong><span>컴퓨터정보공학과 졸업</span></p></li>
+        </ul>
+      </section>
 
-<!-- ───────── Stack ───────── -->
-<section class="stack" id="stack">
-  <div class="wrap">
-    <header class="head">
-      <h2 class="title lines"><span class="line"><span>Stack</span></span></h2>
-      <p class="head__note">실무와 프로젝트에서<br>직접 사용한 기술</p>
-    </header>
-    <div class="stack__rows">
-      <div class="stack__row"><h3>Language</h3><ul><li>Java</li><li>Python</li><li>C</li><li>C++</li><li>TypeScript</li><li>JavaScript</li></ul></div>
-      <div class="stack__row"><h3>Backend</h3><ul><li>Spring Boot</li><li>Django REST Framework</li><li>WebSocket</li></ul></div>
-      <div class="stack__row"><h3>Frontend</h3><ul><li>React</li><li>React Native (Expo)</li><li>Tailwind CSS</li><li>Bootstrap</li></ul></div>
-      <div class="stack__row"><h3>Database</h3><ul><li>PostgreSQL</li><li>Redis</li><li>Flyway</li></ul></div>
-      <div class="stack__row"><h3>Infra</h3><ul><li>AWS EC2</li><li>AWS S3</li><li>Docker</li><li>Nginx</li><li>Prometheus</li><li>Grafana</li></ul></div>
-      <div class="stack__row"><h3>Test · Tools</h3><ul><li>Locust</li><li>Playwright</li><li>OpenCV</li><li>Pandas</li><li>GitHub</li></ul></div>
-      <div class="stack__row"><h3>Equipment · Device</h3><ul><li>SECS/GEM (HSMS)</li><li>PLC</li><li>MES</li><li>CIM</li><li>Arduino · ESP32 (LoRa)</li></ul></div>
-      <div class="stack__row"><h3>AI</h3><ul><li>OpenRouter</li><li>Gemini</li></ul></div>
+      <section class="ov__col ov__col--work">
+        <h2 class="ov__label">Work<span>눌러서 자세히 보기</span></h2>
+        <ol class="ov__work">
+          <li><a href="#pressurecare">
+            <span class="ov__no">01</span>
+            <span class="ov__name"><strong>PressureCare</strong><em>실무 · 코어솔루션</em><small>요양병원 침상 안전 · 욕창 예방 모니터링</small></span>
+            <span class="ov__kpi"><b><span data-count="700">700</span><i>+</i></b><small>자동화 테스트</small></span>
+          </a></li>
+          <li><a href="#cim">
+            <span class="ov__no">02</span>
+            <span class="ov__name"><strong>H사 CIM</strong><em>실무 · (주)게스</em><small>태양광 셀 제조 공정 자동화</small></span>
+            <span class="ov__kpi"><b><span data-count="99" data-from="30">99</span><i>%</i></b><small>데이터 정합성 · 30%에서</small></span>
+          </a></li>
+          <li><a href="#petdaylight">
+            <span class="ov__no">03</span>
+            <span class="ov__name"><strong>Pet Daylight</strong><em>개인 · 1인 개발</em><small>실종 반려동물 매칭 플랫폼</small></span>
+            <span class="ov__kpi"><b><span data-count="14">14</span><i>배</i></b><small>응답 5.9초 → 410ms</small></span>
+          </a></li>
+          <li><a href="#2beats">
+            <span class="ov__no">04</span>
+            <span class="ov__name"><strong>2Beats</strong><em>팀 · 5인</em><small>미디어 스트리밍 플랫폼</small></span>
+            <span class="ov__kpi"><b><span data-count="50">50</span><i>%</i></b><small>기여도 · 백엔드 구축</small></span>
+          </a></li>
+        </ol>
+      </section>
+
+      <section class="ov__col ov__col--stack">
+        <h2 class="ov__label">Stack</h2>
+        <dl class="ov__stack">
+          <div><dt>Language</dt><dd><span>Java</span><span>Python</span><span>C</span><span>C++</span><span>TypeScript</span><span>JavaScript</span></dd></div>
+          <div><dt>Backend</dt><dd><span>Spring Boot</span><span>Django REST Framework</span><span>WebSocket</span></dd></div>
+          <div><dt>Frontend</dt><dd><span>React</span><span>React Native (Expo)</span><span>Tailwind CSS</span><span>Bootstrap</span></dd></div>
+          <div><dt>Database</dt><dd><span>PostgreSQL</span><span>Redis</span><span>Flyway</span></dd></div>
+          <div><dt>Infra</dt><dd><span>AWS EC2</span><span>AWS S3</span><span>Docker</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span></dd></div>
+          <div><dt>Test · Tools</dt><dd><span>Locust</span><span>Playwright</span><span>OpenCV</span><span>Pandas</span><span>GitHub</span></dd></div>
+          <div><dt>Equipment</dt><dd><span>SECS/GEM (HSMS)</span><span>PLC</span><span>MES</span><span>CIM</span><span>Arduino · ESP32 (LoRa)</span></dd></div>
+          <div><dt>AI</dt><dd><span>OpenRouter</span><span>Gemini</span></dd></div>
+        </dl>
+      </section>
     </div>
   </div>
 </section>
@@ -531,6 +536,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/main.js?v=7"></script>
 </body>
 </html>
