@@ -126,6 +126,7 @@ i { font-style: normal; }
 .ov__name { min-width: 0; }
 .ov__name strong { font-size: 1.3em; font-weight: 600; letter-spacing: -0.03em; transition: color .3s; }
 .ov__name em { margin-left: 0.7em; font-size: 0.82em; font-style: normal; color: var(--mute); white-space: nowrap; }
+.ov__name small b { font-weight: 500; color: var(--accent); }
 .ov__name small { display: block; margin-top: 0.15em; font-size: 0.9em; color: var(--mute); }
 .ov__kpi { text-align: right; white-space: nowrap; }
 .ov__kpi b { display: block; font-size: 2em; font-weight: 300; line-height: 1.1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
@@ -154,6 +155,8 @@ i { font-style: normal; }
 .case__head { display: grid; grid-template-columns: var(--gutter) 1fr auto; gap: 0 24px; align-items: end; }
 .case__no { align-self: start; padding-top: 0.9em; font-size: 14px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
 .case__title { font-size: clamp(34px, 5.6vw, 84px); font-weight: 600; line-height: 1.08; letter-spacing: -0.045em; }
+.case__src { margin-top: 14px; font-size: clamp(14px, 1.15vw, 16px); font-weight: 500; color: var(--soft); }
+.case__src::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: var(--accent); vertical-align: 0.1em; }
 .case__sub { margin-top: 12px; font-size: clamp(15px, 1.4vw, 19px); color: var(--mute); }
 .case__meta { display: grid; gap: 6px; min-width: 230px; padding-bottom: 4px; font-size: 14px; }
 .case__meta div { display: grid; grid-template-columns: 64px 1fr; padding-top: 6px; border-top: 1px solid var(--line); }
@@ -199,6 +202,7 @@ i { font-style: normal; }
 .tags li { padding: 5px 14px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; color: var(--soft); transition: border-color .25s, color .25s, background-color .25s; }
 
 .link { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; padding-bottom: 4px; border-bottom: 1px solid var(--line-2); font-size: 15px; transition: border-color .25s, color .25s; }
+.note { margin-top: 28px; font-size: 14px; line-height: 1.6; color: var(--mute); }
 .link i { transition: transform .4s var(--ease); }
 
 .more { margin-top: clamp(36px, 4vw, 56px); }
@@ -264,7 +268,7 @@ i { font-style: normal; }
 }
 .contact__mail span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; padding-bottom: 0.04em; transition: background-size .9s var(--ease); }
 .contact__mail i { font-size: 0.5em; font-weight: 400; color: var(--accent); transition: transform .6s var(--ease); }
-.contact__grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(56px, 8vw, 120px); border-top: 1px solid var(--line); }
+.contact__grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: clamp(56px, 8vw, 120px); border-top: 1px solid var(--line); }
 .contact__grid li { padding: 26px 24px 30px 0; }
 .contact__grid li + li { padding-left: 24px; border-left: 1px solid var(--line); }
 .contact__grid span { display: block; margin-bottom: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
@@ -407,7 +411,7 @@ html.pdf .title { font-size: 88px; }
 /* 프로젝트 하나 = 3쪽: 제목+화면 / 설명 / 성과·협업·배경 */
 html.pdf .case { padding: 0; border-top: 0; break-before: page; }
 html.pdf .case:first-of-type { break-before: auto; }
-html.pdf #petdaylight .case__media { zoom: 0.9; }
+html.pdf #petdaylight .case__media { width: 80%; }
 html.pdf [id="2beats"] .case__media { zoom: 0.7; }
 html.pdf :is(.case__body, .more) { break-before: page; }
 html.pdf .case__body { margin-top: 0; }
@@ -415,10 +419,12 @@ html.pdf .case__cols { margin-top: 32px; }
 html.pdf .more { margin-top: 0; }
 html.pdf .more__grid { margin-top: 0; }
 html.pdf :is(.case__body, .more)::before { content: attr(data-title); display: block; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
-html.pdf .about { break-before: page; }
-html.pdf .tbl { padding: 36px 0; }
-html.pdf .contact { margin-top: 36px; padding-top: 44px; }
-html.pdf .contact__mail { font-size: 84px; }
-html.pdf .contact__grid { margin-top: 40px; }
+html.pdf :is(.about, #training) { break-before: page; }
+html.pdf .tbl { padding: 20px 0; }
+html.pdf .rows li { padding-top: 13px; padding-bottom: 13px; }
+html.pdf .contact { margin-top: 0; padding-top: 24px; }
+html.pdf .contact__mail { font-size: 64px; }
+html.pdf .contact__grid { margin-top: 24px; }
+html.pdf .contact__grid li { padding-top: 18px; padding-bottom: 18px; }
 html.pdf :is(figure, img, .case__head, .case__media, .case__lead, .case__cols, .fixes li, .list li, .rows li, .kpis, .diagram, .more__grid, .contact, .tbl) { break-inside: avoid; }
 html.pdf :is(h2, h3, h4, .case__head, .tbl__label) { break-after: avoid; }
