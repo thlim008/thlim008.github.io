@@ -131,6 +131,9 @@ i { font-style: normal; }
 .ov__stack dd { display: flex; flex-wrap: wrap; font-size: 0.95em; font-weight: 500; line-height: 1.5; letter-spacing: -0.03em; }
 .ov__stack dd span { white-space: nowrap; transition: color .3s; }
 .ov__stack dd span:not(:last-child)::after { content: "/"; margin: 0 0.42em; font-weight: 300; color: var(--dim); }
+.ov__jump { display: flex; gap: 0.4em; margin-top: 1em; }
+.ov__jump a { flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; padding: 0.3em 0.5em; border: 1px solid var(--line-2); border-radius: 999px; font-size: max(11.5px, 0.8em); line-height: 1.5; color: var(--soft); white-space: nowrap; transition: color .25s, border-color .25s, background-color .25s; }
+.ov__jump i { font-size: 0.9em; color: var(--accent); transition: transform .4s var(--ease); }
 
 /* ── 섹션 머리 ── */
 .work, .about { padding-top: clamp(72px, 9vw, 128px); }
@@ -285,6 +288,8 @@ i { font-style: normal; }
   .ov__work a:hover { padding-left: 0.6em; }
   .ov__work a:hover strong { color: var(--accent); }
   .ov__stack dd span:hover { color: var(--accent); }
+  .ov__jump a:hover { color: var(--text); border-color: var(--text); }
+  .ov__jump a:hover i { transform: translateY(2px); }
   .tags li:hover { border-color: var(--text); color: var(--text); }
   .link:hover { border-color: var(--accent); color: var(--accent); }
   .link:hover i { transform: translate(3px, -3px); }
@@ -356,12 +361,13 @@ i { font-style: normal; }
 }
 
 /* 세로가 짧은 노트북 화면: 첫 화면이 한 번에 들어오게 조금 더 촘촘하게 */
-@media (min-width: 1081px) and (max-height: 720px) {
+@media (min-width: 1081px) and (max-height: 760px) {
   .ov { padding: 74px 0 18px; }
   .display { font-size: clamp(28px, min(4.2vw, 7vh), 64px); }
   .ov__career small { display: none; }
   .ov__stack > div { padding: 0.32em 0; }
   .ov__work a { padding: 0.5em 0; }
+  .ov__jump { margin-top: 0.7em; }
 }
 
 /* ── 움직임 줄이기 설정을 켠 경우: 짧고 부드럽게만 ── */
