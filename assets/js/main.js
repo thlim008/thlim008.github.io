@@ -61,12 +61,16 @@
     var io = new IntersectionObserver(function (entries) {
       var vis = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
       vis.sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
-      vis.forEach(function (el, i) {
-        io.unobserve(el);
-        show(el, Math.min(i, 5));
-      });
+      vis = vis.filter(function (el) { return !el.classList.contains('in'); });
+      vis.forEach(function (el, i) { show(el, Math.min(i, 5)); });
     }, { rootMargin: '0px 0px -7% 0px', threshold: 0.05 });
-    items.forEach(function (el) { io.observe(el); });
+    // 위로 올라가서 화면 아래로 완전히 벗어난 요소는 다시 숨겨, 내려올 때마다 등장 효과가 나오게
+    var reset = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) e.target.classList.remove('in');
+      });
+    });
+    items.forEach(function (el) { io.observe(el); reset.observe(el); });
   }
 
   // 2) 메뉴: 내려갈 땐 숨기고 올라올 땐 보이기
