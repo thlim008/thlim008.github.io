@@ -12,7 +12,7 @@
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
     </nav>
   </div>
 </header>
@@ -67,7 +68,7 @@
       </section>
 
       <section class="ov__col ov__col--work">
-        <h2 class="ov__label">Work<span>눌러서 자세히 보기</span></h2>
+        <h2 class="ov__label">Work<span class="ov__hint">눌러서 자세히 보기</span></h2>
         <ol class="ov__work">
           <li><a href="#pressurecare">
             <span class="ov__no">01</span>
@@ -76,8 +77,8 @@
           </a></li>
           <li><a href="#cim">
             <span class="ov__no">02</span>
-            <span class="ov__name"><strong>H사 CIM</strong><em>실무 · (주)게스</em><small>태양광 셀 제조 공정 자동화</small></span>
-            <span class="ov__kpi"><b><span data-count="99" data-from="30">99</span><i>%</i></b><small>데이터 정합성 · 30%에서</small></span>
+            <span class="ov__name"><strong>H사 CIM Project</strong><em>실무 · (주)게스</em><small>태양광 셀 제조 공정 자동화</small></span>
+            <span class="ov__kpi"><b><span data-count="99" data-from="30">99</span><i>%</i></b><small>데이터 정합성 30% → 99%</small></span>
           </a></li>
           <li><a href="#petdaylight">
             <span class="ov__no">03</span>
@@ -93,14 +94,14 @@
       </section>
 
       <section class="ov__col ov__col--stack">
-        <h2 class="ov__label">Stack</h2>
+        <h2 class="ov__label">Stack<span class="ov__legend"><b>실무</b><i>프로젝트</i></span></h2>
         <dl class="ov__stack">
-          <div><dt>Language</dt><dd><span>Java</span><span>Python</span><span>C</span><span>C++</span><span>TypeScript</span><span>JavaScript</span></dd></div>
-          <div><dt>Backend</dt><dd><span>Spring Boot</span><span>Django REST Framework</span><span>WebSocket</span></dd></div>
-          <div><dt>Frontend</dt><dd><span>React</span><span>React Native (Expo)</span><span>Tailwind CSS</span><span>Bootstrap</span></dd></div>
-          <div><dt>Database</dt><dd><span>PostgreSQL</span><span>Redis</span><span>Flyway</span></dd></div>
-          <div><dt>Infra</dt><dd><span>AWS EC2</span><span>AWS S3</span><span>Docker</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span></dd></div>
-          <div><dt>Test · Tools</dt><dd><span>Locust</span><span>Playwright</span><span>OpenCV</span><span>Pandas</span><span>GitHub</span></dd></div>
+          <div><dt>Language</dt><dd><span>Java</span><span>C</span><span>C++</span><span>TypeScript</span><span class="p">Python</span><span class="p">JavaScript</span></dd></div>
+          <div><dt>Backend</dt><dd><span>Spring Boot</span><span>WebSocket</span><span class="p">Django REST Framework</span></dd></div>
+          <div><dt>Frontend</dt><dd><span>React</span><span>React Native (Expo)</span><span class="p">Tailwind CSS</span><span class="p">Bootstrap</span></dd></div>
+          <div><dt>Database</dt><dd><span>PostgreSQL</span><span>Flyway</span><span class="p">Redis</span></dd></div>
+          <div><dt>Infra</dt><dd><span class="p">AWS EC2</span><span class="p">AWS S3</span><span class="p">Docker</span><span class="p">Nginx</span><span class="p">Prometheus</span><span class="p">Grafana</span></dd></div>
+          <div><dt>Test · Tools</dt><dd><span>Playwright</span><span class="p">Locust</span><span class="p">OpenCV</span><span class="p">Pandas</span><span class="p">GitHub</span></dd></div>
           <div><dt>Equipment</dt><dd><span>SECS/GEM (HSMS)</span><span>PLC</span><span>MES</span><span>CIM</span><span>Arduino · ESP32 (LoRa)</span></dd></div>
           <div><dt>AI</dt><dd><span>OpenRouter</span><span>Gemini</span></dd></div>
         </dl>
@@ -467,14 +468,17 @@
   <div class="wrap">
     <header class="head">
       <h2 class="title lines"><span class="line"><span>About</span></span></h2>
-      <p class="head__note">경험 · 교육</p>
+      <p class="head__note">협업 · 경험 · 교육</p>
     </header>
+
+    <div class="tbl" id="teamwork">
+      <h3 class="tbl__label">Teamwork</h3>
+      <p class="tbl__text">현장에서 설비 엔지니어 및 MES 팀과 협업하여 시스템 구축. 연구실 활동(DNP, DAD)과 초등·중등 조교 경험으로 기술 공유와 멘토링. GitHub 기반 협업 프로젝트 3건, 코드 리뷰 및 이슈 관리 경험.</p>
+    </div>
 
     <div class="tbl" id="experience">
       <h3 class="tbl__label">Experience</h3>
       <ul class="rows rows--time">
-        <li id="teamwork"><time>Teamwork</time><div><strong>협업 · 기술 공유</strong>
-          <p>현장에서 설비 엔지니어 및 MES 팀과 협업하여 시스템 구축. 연구실 활동(DNP, DAD)과 초등·중등 조교 경험으로 기술 공유와 멘토링. GitHub 기반 협업 프로젝트 3건, 코드 리뷰 및 이슈 관리 경험.</p></div></li>
         <li><time>2022.05 — 2023.10</time><div><strong>DNP 연구실 대표 학생</strong><span>군산대학교</span></div></li>
         <li><time>2022.08 — 2022.09</time><div><strong>초등 심화융합교육과정 조교</strong><span>군산대학교 과학영재교육원</span></div></li>
         <li><time>2021.11 — 2023.01</time><div><strong>중등 사사과정 조교</strong><span>군산대학교 과학영재교육원</span></div></li>
@@ -507,11 +511,12 @@
     </ul>
     <div class="contact__foot">
       <span>© 2026 임규현 Lim Kyu Hyeon</span>
+      <a href="assets/LimKyuHyeon_Portfolio.pdf" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

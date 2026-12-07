@@ -7,6 +7,25 @@
   var hasIO = 'IntersectionObserver' in window;
   var slice = Array.prototype.slice;
 
+  // 0) PDF로 저장할 때(주소 뒤 ?pdf=1) 또는 인쇄할 때: 접힌 내용을 펴고 등장 효과 없이 전부 보이게
+  var pdf = /[?&]pdf=1/.test(location.search);
+  function flat() {
+    root.classList.add('pdf');
+    slice.call(document.querySelectorAll('details')).forEach(function (d) { d.open = true; });
+    slice.call(document.images).forEach(function (im) { im.loading = 'eager'; });
+    slice.call(document.querySelectorAll('.case')).forEach(function (c) {
+      var no = c.querySelector('.case__no'), name = c.querySelector('.case__title');
+      var label = (no ? no.textContent + ' — ' : '') + (name ? name.textContent : '');
+      var body = c.querySelector('.case__body'), more = c.querySelector('.more');
+      if (body) body.setAttribute('data-title', label);
+      if (more) more.setAttribute('data-title', label + ' · 성과 · 협업 · 배경');
+    });
+    slice.call(document.querySelectorAll('body [class]')).forEach(function (el) { el.classList.add('in'); });
+  }
+  if (pdf) { flat(); hasIO = false; }
+  window.addEventListener('beforeprint', flat);
+  window.addEventListener('afterprint', function () { if (!pdf) root.classList.remove('pdf'); });
+
   // 1) 스크롤하면 떠오르는 요소들
   var REVEAL = '.hero__meta, .ov__me, .ov__col, .head__note, .case__head, .case__media, .case__lead, .case__cols > section, .more, .tbl, .contact__kicker, .contact__mail, .contact__grid > li, .lines';
   var items = slice.call(document.querySelectorAll(REVEAL));
@@ -25,6 +44,8 @@
       if (p < 1) requestAnimationFrame(tick);
     }
     setTimeout(function () { requestAnimationFrame(tick); }, delay);
+    // 화면이 가려져 애니메이션이 멈춰도 최종 숫자는 반드시 표시
+    setTimeout(function () { el.textContent = String(Math.round(to)); }, delay + dur + 400);
   }
 
   function show(el, i) {
@@ -68,7 +89,7 @@
   onScroll();
 
   // 3) 지금 보고 있는 섹션의 메뉴 표시
-  var links = slice.call(document.querySelectorAll('.nav__links a'));
+  var links = slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
   if (hasIO && links.length) {
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
