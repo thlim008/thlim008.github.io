@@ -3,634 +3,513 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>임규현 · 풀스택 개발자 포트폴리오</title>
-<meta name="description" content="실시간 웹 서비스부터 장비 통신까지, 원인을 끝까지 추적하는 풀스택 개발자 임규현의 이력서와 포트폴리오입니다.">
+<title>임규현 — 풀스택 개발자</title>
+<meta name="description" content="실시간 웹 서비스부터 장비 통신까지, 원인을 끝까지 추적하는 풀스택 개발자 임규현의 포트폴리오입니다.">
+<meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="임규현 · 풀스택 개발자 포트폴리오">
+<meta property="og:title" content="임규현 — 풀스택 개발자">
 <meta property="og:description" content="실시간 웹 서비스부터 장비 통신까지, 원인을 끝까지 추적하는 풀스택 개발자">
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<div class="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="nav__brand" href="#top">임규현<span>Portfolio</span></a>
+    <a class="nav__brand" href="#top">임규현<span>Lim Kyu Hyeon</span></a>
     <nav class="nav__links" aria-label="섹션 이동">
-      <a href="#skills">역량</a>
-      <a href="#career">경력</a>
-      <a href="#projects">프로젝트</a>
-      <a href="#experience">경험·교육</a>
-      <a href="#contact">연락처</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-<!-- ───────── 소개 ───────── -->
+<!-- ───────── Hero ───────── -->
 <section class="hero" id="top">
-  <div class="wrap hero__in">
-    <div class="hero__text">
-      <p class="eyebrow">Full-Stack Developer · 2023–2026</p>
-      <h1>
-        <span class="hero__lead">실시간 웹 서비스부터 장비 통신까지,<br>원인을 끝까지 추적하는 풀스택 개발자</span>
-        <span class="hero__name">임규현입니다</span>
-      </h1>
-      <p class="hero__sub">반도체·태양광 설비 통신(SECS/GEM)을 다루던 C/C++ 개발에서 출발해, 지금은 React 화면부터 Spring Boot·Django 서버까지 실시간 모니터링 서비스를 만들고 있습니다. 로그를 대조해 원인을 찾고, 재현 테스트로 다시 일어나지 않게 막는 방식으로 일합니다.</p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="#projects">프로젝트 보기</a>
-        <a class="btn btn--ghost" href="mailto:thlim008@naver.com">이메일 보내기</a>
-        <a class="btn btn--ghost" href="https://github.com/thlim008" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-    <figure class="hero__photo">
-      <span class="avatar"><img src="assets/img/profile.jpg" alt="임규현 프로필 사진" width="300" height="300"></span>
-      <figcaption>전북 전주시<br>수도권·대전 근무 가능</figcaption>
-    </figure>
-  </div>
-
   <div class="wrap">
-    <ul class="stats" aria-label="핵심 성과">
-      <li>
-        <strong><span class="from">30%</span><span class="arrow" aria-hidden="true">→</span><span class="num"><span data-count="99" data-from="30">99</span>%</span></strong>
-        <span class="stats__label">설비 데이터 정합성</span>
-        <span class="stats__src">H사 CIM · 상위 보고 로직 수정</span>
-      </li>
-      <li>
-        <strong><span class="from">5.9초</span><span class="arrow" aria-hidden="true">→</span><span class="num"><span data-count="410" data-from="5900">410</span>ms</span></strong>
-        <span class="stats__label">95%ile 응답시간, 약 14배 개선</span>
-        <span class="stats__src">Pet Daylight · Locust 부하 테스트</span>
-      </li>
-      <li>
-        <strong><span class="num"><span data-count="700">700</span></span><small>여 건</small></strong>
-        <span class="stats__label">테스트 자동화</span>
-        <span class="stats__src">PressureCare · 배포 전 회귀 차단</span>
-      </li>
-      <li>
-        <strong><span class="num"><span data-count="98">98</span></span><small>%</small></strong>
-        <span class="stats__label">4xx 에러 감소</span>
-        <span class="stats__src">Pet Daylight · JWT 자동 갱신 개선</span>
-      </li>
-    </ul>
-  </div>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track"><span>Spring Boot</span><span>Django REST Framework</span><span>C / C++</span><span>SECS/GEM</span><span>PostgreSQL</span><span>Redis</span><span>WebSocket</span><span>React</span><span>AWS EC2</span><span>Docker</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span><span>Locust</span><span>Spring Boot</span><span>Django REST Framework</span><span>C / C++</span><span>SECS/GEM</span><span>PostgreSQL</span><span>Redis</span><span>WebSocket</span><span>React</span><span>AWS EC2</span><span>Docker</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span><span>Locust</span></div>
-  </div>
-</section>
-
-<!-- ───────── 역량 ───────── -->
-<section class="section" id="skills">
-  <div class="wrap">
-    <header class="section__head">
-      <p class="eyebrow">Skills</p>
-      <h2>어떤 역량을 가지고 있을까</h2>
-    </header>
-
-    <div class="skills">
-      <article class="skill">
-        <h3>Java</h3>
-        <p>Spring Boot 기반 REST API · WebSocket 서버 개발. 의료 모니터링 시스템에 실무 적용했습니다.</p>
-      </article>
-      <article class="skill">
-        <h3>Python</h3>
-        <p>Django REST Framework 기반 백엔드 개발(API 72개), Redis 캐시·Locust 부하 테스트로 성능 개선, OpenRouter API 연동 챗봇 구현.</p>
-      </article>
-      <article class="skill">
-        <h3>C, C++</h3>
-        <p>SECS/GEM 기반 반도체 설비 통신 로직 설계. 자동화 설비 데이터 처리 프로젝트 4건에 실무 적용했습니다.</p>
-      </article>
-      <article class="skill">
-        <h3>Database</h3>
-        <p>스키마 설계 및 실무·개인 프로젝트 다수 적용. PostgreSQL 잠금으로 동시성 결함을 해결한 경험이 있습니다.</p>
-      </article>
-      <article class="skill">
-        <h3>AWS</h3>
-        <p>EC2 인스턴스 구성 및 Nginx 리버스 프록시 설정으로 개인 프로젝트를 직접 배포·운영합니다.</p>
-      </article>
-      <article class="skill skill--team">
-        <h3>커뮤니케이션 · 팀워크</h3>
-        <ul>
-          <li>현장에서 설비 엔지니어 및 MES 팀과 협업하여 시스템 구축</li>
-          <li>연구실 활동(DNP, DAD) 및 초등·중등 조교 경험을 통한 기술 공유와 멘토링</li>
-          <li>GitHub 기반 협업 프로젝트 3건 수행, 코드 리뷰 및 이슈 관리 경험</li>
-        </ul>
-      </article>
+    <p class="hero__meta"><i class="dot"></i>Full-Stack Developer<span>수도권 · 대전 근무 가능</span></p>
+    <h1 class="display lines">
+      <span class="line line--dim"><span>실시간 웹 서비스부터</span></span>
+      <span class="line line--dim"><span>장비 통신까지,</span></span>
+      <span class="line"><span>원인을 끝까지 추적하는</span></span>
+      <span class="line"><span>풀스택 개발자 임규현.</span></span>
+    </h1>
+    <div class="hero__foot">
+      <figure class="hero__me">
+        <img src="assets/img/profile-bw.jpg" alt="임규현 프로필 사진" width="374" height="531">
+        <figcaption><b>임규현</b>전북 전주시</figcaption>
+      </figure>
+      <p class="hero__intro">반도체·태양광 설비 통신(SECS/GEM)을 다루던 C/C++ 개발에서 출발해, 지금은 React 화면부터 Spring Boot·Django 서버까지 실시간 모니터링 서비스를 만들고 있습니다. 로그를 대조해 원인을 찾고, 재현 테스트로 다시 일어나지 않게 막는 방식으로 일합니다.</p>
+      <a class="hero__scroll" href="#numbers">Scroll<i aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
 
-<!-- ───────── 경력 ───────── -->
-<section class="section section--soft" id="career">
-  <div class="wrap">
-    <header class="section__head">
-      <p class="eyebrow">Career</p>
-      <h2>경력 · 학력</h2>
-    </header>
-
-    <ol class="timeline">
-      <li>
-        <div class="timeline__when">2026.09 – 2026.11</div>
-        <div class="timeline__body">
-          <h3>코어솔루션</h3>
-          <p class="timeline__role">웹 풀스택 개발 인턴 · 개발팀</p>
-          <ul>
-            <li>요양병원 침상 모니터링 시스템 개발, LLM 분석 챗봇 연동</li>
-            <li>동시성 결함 2건·알림 누락 해결, 테스트 700여 건 자동화</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <div class="timeline__when">2023.11 – 2025.05</div>
-        <div class="timeline__body">
-          <h3>(주)게스</h3>
-          <p class="timeline__role">응용 소프트웨어 개발자 · 응용팀 사원</p>
-          <ul>
-            <li>C/C++ 기반 반도체 장비 CIM SW 개발 (4개 프로젝트 참여)</li>
-            <li>상위 보고 로직 수정으로 데이터 정합성 30% → 99% 개선</li>
-          </ul>
-        </div>
-      </li>
-      <li>
-        <div class="timeline__when">2018.03 – 2024.02</div>
-        <div class="timeline__body">
-          <h3>군산대학교</h3>
-          <p class="timeline__role">컴퓨터정보공학과 졸업</p>
-        </div>
-      </li>
-    </ol>
-  </div>
+<!-- ───────── Numbers ───────── -->
+<section class="numbers" id="numbers" aria-label="핵심 성과">
+  <ul class="wrap numbers__grid">
+    <li class="num">
+      <span class="num__from">30% →</span>
+      <strong><span data-count="99" data-from="30">99</span><small>%</small></strong>
+      <b>설비 데이터 정합성</b>
+      <span class="num__src">H사 CIM · 상위 보고 로직 수정</span>
+    </li>
+    <li class="num">
+      <span class="num__from">5.9초 →</span>
+      <strong><span data-count="410" data-from="5900">410</span><small>ms</small></strong>
+      <b>95%ile 응답시간, 약 14배 개선</b>
+      <span class="num__src">Pet Daylight · Locust 부하 테스트</span>
+    </li>
+    <li class="num">
+      <span class="num__from">테스트 자동화</span>
+      <strong><span data-count="700">700</span><small>+</small></strong>
+      <b>배포 전 회귀 차단</b>
+      <span class="num__src">PressureCare · 타입 검사 · 프론트 테스트</span>
+    </li>
+    <li class="num">
+      <span class="num__from">4xx 에러</span>
+      <strong><small>−</small><span data-count="98">98</span><small>%</small></strong>
+      <b>JWT 자동 갱신 로직 개선</b>
+      <span class="num__src">Pet Daylight · 프로덕션</span>
+    </li>
+  </ul>
 </section>
 
-<!-- ───────── 프로젝트 ───────── -->
-<section class="section" id="projects">
+<!-- ───────── Work ───────── -->
+<section class="work" id="work">
   <div class="wrap">
-    <header class="section__head">
-      <p class="eyebrow">Projects</p>
-      <h2>프로젝트</h2>
-      <nav class="index" aria-label="프로젝트 목록">
-        <a href="#pressurecare"><span>Main 01</span>PressureCare</a>
-        <a href="#cim"><span>Main 02</span>H사 CIM 프로젝트</a>
-        <a href="#petdaylight"><span>Side 01</span>Pet Daylight</a>
-        <a href="#2beats"><span>Side 02</span>2Beats</a>
-      </nav>
+    <header class="head">
+      <h2 class="title lines"><span class="line"><span>Selected Work</span></span></h2>
+      <p class="head__note">실무 2건 · 개인/팀 프로젝트 2건<br>2023 — 2026</p>
     </header>
 
-    <!-- PressureCare -->
-    <article class="project" id="pressurecare">
-      <header class="project__head">
-        <p class="project__tag">Main Project 01</p>
-        <h3>PressureCare <small>요양병원 침상 안전 · 욕창 예방 모니터링 시스템</small></h3>
-        <dl class="meta">
-          <div><dt>기간</dt><dd>2026.09 – 2026.11</dd></div>
+    <!-- 01 PressureCare -->
+    <article class="case" id="pressurecare">
+      <header class="case__head">
+        <span class="case__no">01</span>
+        <div>
+          <h3 class="case__title">PressureCare</h3>
+          <p class="case__sub">요양병원 침상 안전 · 욕창 예방 모니터링 시스템</p>
+        </div>
+        <dl class="case__meta">
+          <div><dt>기간</dt><dd>2026.09 — 2026.11</dd></div>
           <div><dt>소속</dt><dd>코어솔루션</dd></div>
           <div><dt>기여도</dt><dd>50%</dd></div>
         </dl>
       </header>
 
-      <p class="project__lead">요양병원 침상 매트리스 아래 압력 센서로 환자의 재실·이탈·자세를 실시간으로 수집하고, 낙상 의심 상황 경보와 체위변경 알림·기록을 자동화하는 병동 모니터링 시스템을 개발했습니다. 웹 대시보드(간호사 스테이션·모바일)와 서버 API, 센서–게이트웨이 연동을 담당했습니다.</p>
-
-      <div class="shots shots--two">
+      <div class="case__media case__media--two">
         <figure><img src="assets/img/pressurecare-ward.jpg" alt="PressureCare 병동 모니터 화면. 병실별 침상 상태와 실시간 알림이 보인다" width="1022" height="555" loading="lazy"><figcaption>병동 모니터 · 실시간 알림</figcaption></figure>
         <figure><img src="assets/img/pressurecare-bed.jpg" alt="PressureCare 침상 상세 화면. 24시간 자세 기록과 체위변경 과업이 보인다" width="940" height="674" loading="lazy"><figcaption>침상 상세 · 24시간 자세 기록</figcaption></figure>
       </div>
 
-      <div class="project__grid">
-        <section>
-          <h4>담당 업무</h4>
-          <ul class="list">
-            <li><b>개발</b> 병동 현황 · 침상 상세 · 케어 보드 · 알림 이력 · 근무 인계 화면, 사건 리플레이 · 타임라인, 엑셀/PDF 보고서</li>
-            <li><b>서버</b> Spring Boot REST API · WebSocket 실시간 알림, 역할 기반 권한 · 병동 경계, 동시 처리 잠금</li>
-            <li><b>디버깅</b> 코드 리뷰 지적 사항 반영 (권한 · 동시성 · 데이터 무결성 수십 건)</li>
-            <li><b>AI · 연동</b> OpenRouter · Gemini 기반 분석 챗봇, LoRa 센서 노드–ESP32 게이트웨이 연동</li>
-          </ul>
-          <ul class="chips" aria-label="사용 기술">
-            <li>React</li><li>TypeScript</li><li>Spring Boot (Java)</li><li>PostgreSQL</li><li>WebSocket</li><li>React Native (Expo)</li><li>Arduino / ESP32 (LoRa)</li>
-          </ul>
-        </section>
-
-        <section>
-          <h4>문제 해결</h4>
-          <ul class="cases">
-            <li><p>관리자 두 명이 서로를 동시에 비활성화하면 관리자 0명이 되는 문제</p><p class="fix">PostgreSQL 공용 잠금(advisory lock)으로 관리자 수 변경을 순서대로 처리, 동시성 시험으로 검증</p></li>
-            <li><p>배정 해제와 ‘건너뜀’이 겹치면 끝난 배정에 과업이 남는 문제</p><p class="fix">배정·과업 잠금 순서를 통일하고 잠금 강도를 낮춰(FOR NO KEY UPDATE) 교착 없이 해결</p></li>
-            <li><p>팝업 안에서 PDF 출력 시 150행이 1쪽으로 잘림</p><p class="fix">인쇄 문서를 팝업 밖으로 분리해 7쪽 전체 정상 출력</p></li>
-            <li><p>알림이 많이 쌓이거나 응답이 늦게 오면 새 알림이 사라짐</p><p class="fix">커서 기반 이어받기 + 요청 순번으로 최신 응답만 반영</p></li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="project__grid">
-        <section>
-          <h4>생산성 향상</h4>
-          <ul class="list">
-            <li>푸시 전 자동 점검 절차(타입 검사 · 프론트 테스트 700여 개 · 서버 컴파일)로 배포 전 회귀 차단</li>
-            <li>Flyway 마이그레이션으로 DB 변경을 배포 때 자동 적용</li>
-            <li>격리 테스트 DB에서 동시 요청을 재현하는 시험 14건 작성 → 경쟁 상태 버그 재발 방지</li>
-            <li>Playwright로 실제 화면을 그려 PDF 쪽수 · 작은 화면 버튼 위치를 자동 측정</li>
-          </ul>
-        </section>
-        <section>
-          <h4>의사소통 · 협업</h4>
-          <ul class="list">
-            <li>코드 리뷰 지적(P1/P2) 수십 건을 항목별 원인 · 수정 · 검증 결과로 정리해 회신</li>
-            <li>용어 · 상태값 · 알림 등급을 정한 공통 규칙 문서 기준으로 동료와 화면 · 서버 작업 분담</li>
-            <li>현장 피드백(경보 표시 방식 · 목록 구분 등)을 반영해 화면을 반복 개선</li>
-            <li>날짜별 작업 내역을 노션 · 일일 보고로 정리해 진행 상황 공유</li>
-          </ul>
-        </section>
-      </div>
-
-      <details class="more">
-        <summary>배경 보기 · 고객 니즈와 기회 상황</summary>
-        <div class="project__grid">
+      <div class="case__body">
+        <p class="case__lead">요양병원 침상 매트리스 아래 압력 센서로 환자의 재실·이탈·자세를 실시간으로 수집하고, 낙상 의심 상황 경보와 체위변경 알림·기록을 자동화하는 병동 모니터링 시스템을 개발했습니다. 웹 대시보드(간호사 스테이션·모바일)와 서버 API, 센서–게이트웨이 연동을 담당했습니다.</p>
+        <div class="case__cols">
           <section>
-            <h4>고객 니즈</h4>
+            <h4>문제 해결</h4>
+            <ol class="fixes">
+              <li><p>관리자 두 명이 서로를 동시에 비활성화하면 관리자 0명이 되는 문제</p><p>PostgreSQL 공용 잠금(advisory lock)으로 관리자 수 변경을 순서대로 처리, 동시성 시험으로 검증</p></li>
+              <li><p>배정 해제와 ‘건너뜀’이 겹치면 끝난 배정에 과업이 남는 문제</p><p>배정·과업 잠금 순서를 통일하고 잠금 강도를 낮춰(FOR NO KEY UPDATE) 교착 없이 해결</p></li>
+              <li><p>팝업 안에서 PDF 출력 시 150행이 1쪽으로 잘림</p><p>인쇄 문서를 팝업 밖으로 분리해 7쪽 전체 정상 출력</p></li>
+              <li><p>알림이 많이 쌓이거나 응답이 늦게 오면 새 알림이 사라짐</p><p>커서 기반 이어받기 + 요청 순번으로 최신 응답만 반영</p></li>
+            </ol>
+          </section>
+          <section>
+            <h4>담당 업무</h4>
             <ul class="list">
+              <li><b>개발</b>병동 현황 · 침상 상세 · 케어 보드 · 알림 이력 · 근무 인계 화면, 사건 리플레이 · 타임라인, 엑셀/PDF 보고서</li>
+              <li><b>서버</b>Spring Boot REST API · WebSocket 실시간 알림, 역할 기반 권한 · 병동 경계, 동시 처리 잠금</li>
+              <li><b>디버깅</b>코드 리뷰 지적 사항 반영 (권한 · 동시성 · 데이터 무결성 수십 건)</li>
+              <li><b>AI · 연동</b>OpenRouter · Gemini 기반 분석 챗봇, LoRa 센서 노드–ESP32 게이트웨이 연동</li>
+            </ul>
+            <h4>Stack</h4>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Spring Boot (Java)</li><li>PostgreSQL</li><li>WebSocket</li><li>React Native (Expo)</li><li>Arduino / ESP32 (LoRa)</li></ul>
+          </section>
+        </div>
+
+        <details class="more">
+          <summary><span>전체 내용 보기</span><i aria-hidden="true"></i></summary>
+          <div class="more__grid">
+            <section><h4>생산성 향상</h4><ul class="list">
+              <li>푸시 전 자동 점검 절차(타입 검사 · 프론트 테스트 700여 개 · 서버 컴파일)로 배포 전 회귀 차단</li>
+              <li>Flyway 마이그레이션으로 DB 변경을 배포 때 자동 적용</li>
+              <li>격리 테스트 DB에서 동시 요청을 재현하는 시험 14건 작성 → 경쟁 상태 버그 재발 방지</li>
+              <li>Playwright로 실제 화면을 그려 PDF 쪽수 · 작은 화면 버튼 위치를 자동 측정</li>
+            </ul></section>
+            <section><h4>의사소통 · 협업</h4><ul class="list">
+              <li>코드 리뷰 지적(P1/P2) 수십 건을 항목별 원인 · 수정 · 검증 결과로 정리해 회신</li>
+              <li>용어 · 상태값 · 알림 등급을 정한 공통 규칙 문서 기준으로 동료와 화면 · 서버 작업 분담</li>
+              <li>현장 피드백(경보 표시 방식 · 목록 구분 등)을 반영해 화면을 반복 개선</li>
+              <li>날짜별 작업 내역을 노션 · 일일 보고로 정리해 진행 상황 공유</li>
+            </ul></section>
+            <section><h4>고객 니즈</h4><ul class="list">
               <li>야간 · 소수 인력 환경에서 침상 이탈 · 낙상 의심 상황을 즉시 알아챌 수단 필요</li>
               <li>2시간 체위변경을 수기로 기록 · 관리하던 방식의 누락과 비효율 개선</li>
               <li>환자 식별정보 보호와 병동 단위 권한 관리가 갖춰진 운영 시스템 요구</li>
-            </ul>
-          </section>
-          <section>
-            <h4>기회 상황</h4>
-            <ul class="list">
+            </ul></section>
+            <section><h4>기회 상황</h4><ul class="list">
               <li>고령 환자 증가로 요양병원의 낙상 · 욕창 관리 부담 확대</li>
               <li>저비용 압력 센서 + LoRa 무선으로 병상 단위 모니터링 구축 가능</li>
               <li>체위변경 준수율 · 사건 기록을 데이터로 남겨 간호 품질 관리에 활용</li>
-            </ul>
-          </section>
-        </div>
-      </details>
+            </ul></section>
+          </div>
+        </details>
+      </div>
     </article>
 
-    <!-- H사 CIM -->
-    <article class="project" id="cim">
-      <header class="project__head">
-        <p class="project__tag">Main Project 02</p>
-        <h3>H사 CIM Project <small>태양광 셀 제조 공정 자동화 · 진천 및 독일 공장</small></h3>
-        <dl class="meta">
-          <div><dt>기간</dt><dd>2024.01 – 2025.05</dd></div>
+    <!-- 02 H사 CIM -->
+    <article class="case" id="cim">
+      <header class="case__head">
+        <span class="case__no">02</span>
+        <div>
+          <h3 class="case__title">H사 CIM Project</h3>
+          <p class="case__sub">태양광 셀 제조 공정 자동화 · 진천 및 독일 공장</p>
+        </div>
+        <dl class="case__meta">
+          <div><dt>기간</dt><dd>2024.01 — 2025.05</dd></div>
           <div><dt>소속</dt><dd>(주)게스</dd></div>
           <div><dt>기여도</dt><dd>75%</dd></div>
         </dl>
       </header>
 
-      <p class="project__lead">태양광 셀 제조 공정의 신규 설비 데이터를 실시간으로 수집·처리하고, MES와 연동하여 생산 라인의 효율적인 운영을 지원하는 자동화 CIM 시스템을 개발했습니다. H사는 국내 대기업 태양광 셀 제조사입니다.</p>
-
-      <figure class="diagram" aria-label="CIM 시스템 구조: 설비 PLC와 MES 사이에서 CIM SW가 데이터를 중계한다">
-        <div class="diagram__node">
-          <span class="diagram__kicker">Equipment</span>
-          <strong>설비 PLC</strong>
-          <span>TopCon · Tandem<br>ALD 라인 설비</span>
-        </div>
-        <div class="diagram__link">
-          <span>설비 데이터 <i aria-hidden="true">→</i></span>
-          <em>PLC 통신</em>
-          <span><i aria-hidden="true">←</i> 제어 명령</span>
-        </div>
-        <div class="diagram__node diagram__node--me">
-          <span class="diagram__kicker">담당 영역</span>
-          <strong>CIM SW</strong>
-          <span>C / C++</span>
-          <ul>
-            <li>설비 데이터 수집 · 가공</li>
-            <li>상위 보고 로직</li>
-            <li>RCMD 원격 제어 처리</li>
-          </ul>
-        </div>
-        <div class="diagram__link">
-          <span>이벤트 보고 · 알람 <i aria-hidden="true">→</i></span>
-          <em>SECS/GEM (HSMS)</em>
-          <span><i aria-hidden="true">←</i> 원격 명령 (RCMD)</span>
-        </div>
-        <div class="diagram__node">
-          <span class="diagram__kicker">Host</span>
-          <strong>MES</strong>
-          <span>생산 관리<br>공정 지시 · 이력 관리</span>
-        </div>
-        <figcaption>3개 라인 구축 · 국내 현장 셋업 · 독일 공장 원격 셋업</figcaption>
-      </figure>
-
-      <div class="project__grid">
-        <section>
-          <h4>담당 업무</h4>
-          <ul class="list">
-            <li><b>개발</b> 생산 라인 3개 CIM 개발 및 설비 인터페이스 구현, ALD 공정 자동화를 위한 기능 개선</li>
-            <li><b>디버깅</b> 설비에서 생산된 데이터와 SECS/GEM 메시지 로그 분석, 로그 대조로 원인 추적</li>
-            <li><b>셋업</b> 사내 사전 셋업 및 국내 라인 현장 셋업, 독일 공장 원격 셋업</li>
-            <li><b>유지보수</b> 현장 요청 사항 반영, 운영 중 장애 원인 분석 및 트러블슈팅, 개조 관련 소스 수정과 기술 문서 작성</li>
-          </ul>
-          <ul class="chips" aria-label="사용 기술">
-            <li>C</li><li>C++</li><li>SECS/GEM</li><li>PostgreSQL</li>
-          </ul>
-        </section>
-
-        <section>
-          <h4>문제 해결</h4>
-          <div class="gauge" role="img" aria-label="설비 데이터 정합성이 셋업 시작 시 30퍼센트에서 셋업 종료 시 99퍼센트로 올랐다">
-            <div class="gauge__row"><span>Setup Start</span><i style="--v:30%"></i><b>30%</b></div>
-            <div class="gauge__row gauge__row--end"><span>Setup End</span><i style="--v:99%"></i><b>99%</b></div>
-            <p>설비 데이터 정합성</p>
+      <div class="case__media">
+        <figure class="diagram" aria-label="CIM 시스템 구조: 설비 PLC와 MES 사이에서 CIM SW가 데이터를 중계한다">
+          <div class="diagram__node">
+            <span class="diagram__kicker">Equipment</span>
+            <strong>설비 PLC</strong>
+            <span>TopCon · Tandem<br>ALD 라인 설비</span>
           </div>
-          <ul class="cases">
-            <li><p>셋업 초기 설비 데이터 정합성이 매우 낮은 이슈 발생</p><p class="fix">SECS/GEM 프로토콜 메시지 로그와 하드웨어 드라이버 데이터 로그를 분석하고, 데이터 종합 및 상위 보고 로직을 수정. PLC 담당자와 협업해 정합성 99% 달성</p></li>
-          </ul>
-        </section>
+          <div class="diagram__link">
+            <span>설비 데이터 <i aria-hidden="true">→</i></span>
+            <em>PLC 통신</em>
+            <span><i aria-hidden="true">←</i> 제어 명령</span>
+          </div>
+          <div class="diagram__node diagram__node--me">
+            <span class="diagram__kicker">담당 영역</span>
+            <strong>CIM SW</strong>
+            <span>C / C++</span>
+            <ul>
+              <li>설비 데이터 수집 · 가공</li>
+              <li>상위 보고 로직</li>
+              <li>RCMD 원격 제어 처리</li>
+            </ul>
+          </div>
+          <div class="diagram__link">
+            <span>이벤트 보고 · 알람 <i aria-hidden="true">→</i></span>
+            <em>SECS/GEM (HSMS)</em>
+            <span><i aria-hidden="true">←</i> 원격 명령 (RCMD)</span>
+          </div>
+          <div class="diagram__node">
+            <span class="diagram__kicker">Host</span>
+            <strong>MES</strong>
+            <span>생산 관리<br>공정 지시 · 이력 관리</span>
+          </div>
+          <figcaption>3개 라인 구축 · 국내 현장 셋업 · 독일 공장 원격 셋업</figcaption>
+        </figure>
       </div>
 
-      <div class="project__grid">
-        <section>
-          <h4>생산성 향상</h4>
-          <ul class="list">
-            <li>설비 데이터 자동 수집 및 처리 시스템 구축으로 수작업 최소화 및 업무 효율성 향상</li>
-            <li>실시간 모니터링을 통한 설비 이상 조기 감지로 다운타임 감소</li>
-            <li>RCMD 원격 제어 도입으로 작업자 개입 최소화 및 공정 자동화 실현</li>
-          </ul>
-        </section>
-        <section>
-          <h4>의사소통 · 협업</h4>
-          <ul class="list">
-            <li>PLC · 현장 엔지니어와 주 2회 정기 회의를 주도해 설비 이슈 공유 및 빠른 해결</li>
-            <li>독일 공장 원격 셋업 시 시차를 고려해 유선으로 소통 후 요청 및 수정 사항 적용</li>
-            <li>MES 팀과 협업하여 데이터 포맷 표준화 및 인터페이스 설계 완료</li>
-          </ul>
-        </section>
-      </div>
-
-      <details class="more">
-        <summary>배경 보기 · 고객 니즈와 기회 상황</summary>
-        <div class="project__grid">
+      <div class="case__body">
+        <p class="case__lead">태양광 셀 제조 공정의 신규 설비 데이터를 실시간으로 수집·처리하고, MES와 연동하여 생산 라인의 효율적인 운영을 지원하는 자동화 CIM 시스템을 개발했습니다. H사는 국내 대기업 태양광 셀 제조사입니다.</p>
+        <div class="case__cols">
           <section>
-            <h4>고객 니즈</h4>
+            <h4>문제 해결</h4>
+            <div class="gauge" role="img" aria-label="설비 데이터 정합성이 셋업 시작 시 30퍼센트에서 셋업 종료 시 99퍼센트로 올랐다">
+              <div class="gauge__row"><span>Setup Start</span><i style="--v:30%"></i><b>30%</b></div>
+              <div class="gauge__row gauge__row--end"><span>Setup End</span><i style="--v:99%"></i><b>99%</b></div>
+            </div>
+            <ol class="fixes">
+              <li><p>셋업 초기 설비 데이터 정합성이 매우 낮은 이슈 발생</p><p>SECS/GEM 프로토콜 메시지 로그와 하드웨어 드라이버 데이터 로그를 분석하고, 데이터 종합 및 상위 보고 로직을 수정. PLC 담당자와 협업해 정합성 99% 달성</p></li>
+            </ol>
+          </section>
+          <section>
+            <h4>담당 업무</h4>
             <ul class="list">
+              <li><b>개발</b>생산 라인 3개 CIM 개발 및 설비 인터페이스 구현, ALD 공정 자동화를 위한 기능 개선</li>
+              <li><b>디버깅</b>설비에서 생산된 데이터와 SECS/GEM 메시지 로그 분석, 로그 대조로 원인 추적</li>
+              <li><b>셋업</b>사내 사전 셋업 및 국내 라인 현장 셋업, 독일 공장 원격 셋업</li>
+              <li><b>유지보수</b>현장 요청 사항 반영, 운영 중 장애 원인 분석 및 트러블슈팅, 개조 관련 소스 수정과 기술 문서 작성</li>
+            </ul>
+            <h4>Stack</h4>
+            <ul class="tags"><li>C</li><li>C++</li><li>SECS/GEM</li><li>PostgreSQL</li></ul>
+          </section>
+        </div>
+
+        <details class="more">
+          <summary><span>전체 내용 보기</span><i aria-hidden="true"></i></summary>
+          <div class="more__grid">
+            <section><h4>생산성 향상</h4><ul class="list">
+              <li>설비 데이터 자동 수집 및 처리 시스템 구축으로 수작업 최소화 및 업무 효율성 향상</li>
+              <li>실시간 모니터링을 통한 설비 이상 조기 감지로 다운타임 감소</li>
+              <li>RCMD 원격 제어 도입으로 작업자 개입 최소화 및 공정 자동화 실현</li>
+            </ul></section>
+            <section><h4>의사소통 · 협업</h4><ul class="list">
+              <li>PLC · 현장 엔지니어와 주 2회 정기 회의를 주도해 설비 이슈 공유 및 빠른 해결</li>
+              <li>독일 공장 원격 셋업 시 시차를 고려해 유선으로 소통 후 요청 및 수정 사항 적용</li>
+              <li>MES 팀과 협업하여 데이터 포맷 표준화 및 인터페이스 설계 완료</li>
+            </ul></section>
+            <section><h4>고객 니즈</h4><ul class="list">
               <li>제조 현장의 실시간 데이터 수집 및 설비–MES 간 통신 자동화 필요</li>
               <li>설비 데이터를 수동으로 관리하던 기존 방식의 비효율 해결</li>
               <li>SECS/GEM 프로토콜을 통한 표준화된 통신 체계 구축 요구</li>
-            </ul>
-          </section>
-          <section>
-            <h4>기회 상황</h4>
-            <ul class="list">
+            </ul></section>
+            <section><h4>기회 상황</h4><ul class="list">
               <li>H사의 태양광 셀 생산 라인 확장 및 스마트 팩토리 전환 추진</li>
               <li>제조 공정 자동화를 통한 생산성 향상 및 품질 관리 고도화 필요</li>
               <li>글로벌 시장 대응을 위한 독일 공장 포함 국내외 통합 관제 시스템 구축 기회</li>
-            </ul>
-          </section>
-        </div>
-      </details>
+            </ul></section>
+          </div>
+        </details>
+      </div>
     </article>
 
-    <!-- Pet Daylight -->
-    <article class="project" id="petdaylight">
-      <header class="project__head">
-        <p class="project__tag">Side Project 01</p>
-        <h3>Pet Daylight <small>실종 반려동물 매칭 플랫폼</small></h3>
-        <dl class="meta">
-          <div><dt>기간</dt><dd>2025.12 – 2026.01</dd></div>
+    <!-- 03 Pet Daylight -->
+    <article class="case" id="petdaylight">
+      <header class="case__head">
+        <span class="case__no">03</span>
+        <div>
+          <h3 class="case__title">Pet Daylight</h3>
+          <p class="case__sub">실종 반려동물 매칭 플랫폼</p>
+        </div>
+        <dl class="case__meta">
+          <div><dt>기간</dt><dd>2025.12 — 2026.01</dd></div>
           <div><dt>인원</dt><dd>1인 개발</dd></div>
           <div><dt>기여도</dt><dd>100%</dd></div>
         </dl>
       </header>
 
-      <p class="project__lead">실종·발견 제보를 위치 기반으로 매칭해 잃어버린 반려동물을 빠르게 찾도록 돕는 플랫폼입니다. 생애주기 관리, 병원·미용실 검색, 커뮤니티 기능을 함께 제공합니다. Django + React 풀스택 개발부터 AWS 배포, 모니터링 구축까지 1인으로 진행했습니다.</p>
-
-      <div class="shots">
+      <div class="case__media case__media--kpi">
         <figure><img src="assets/img/petdaylight.jpg" alt="Pet Daylight 첫 화면. 실종 제보 등록과 주변 제보 보기 버튼이 있다" width="940" height="673" loading="lazy"><figcaption>서비스 첫 화면</figcaption></figure>
         <ul class="kpis">
-          <li><strong>14배</strong><span>95%ile 응답시간 5.9초 → 410ms</span></li>
-          <li><strong>2.9배</strong><span>처리량 개선, 평균 응답 2.3배</span></li>
-          <li><strong>0%</strong><span>동시 접속 50명 에러율</span></li>
-          <li><strong>1분 이내</strong><span>장애 대응 시간 (Discord 알림)</span></li>
+          <li><strong>14<small>배</small></strong><span>95%ile 응답시간<br>5.9초 → 410ms</span></li>
+          <li><strong>2.9<small>배</small></strong><span>처리량 개선<br>평균 응답 2.3배</span></li>
+          <li><strong>0<small>%</small></strong><span>동시 접속 50명<br>에러율</span></li>
+          <li><strong>1<small>분 이내</small></strong><span>장애 대응 시간<br>Discord 알림</span></li>
         </ul>
       </div>
 
-      <div class="project__grid">
-        <section>
-          <h4>담당 업무</h4>
-          <ul class="list">
-            <li>JWT 인증 및 소셜 로그인 3종 구현 (Kakao, Naver, Google)</li>
-            <li>72개 API 엔드포인트 및 11개 DB 모델 설계</li>
-            <li>React 25+ 페이지 개발, 카카오맵 API 연동</li>
-            <li>Haversine 공식 기반 반경 내 제보 검색</li>
-            <li>AWS EC2 + Docker 배포, SSL/TLS 적용</li>
-            <li>Prometheus + Grafana 모니터링 구축, Discord 웹훅 실시간 알림 연동</li>
-          </ul>
-          <ul class="chips" aria-label="사용 기술">
-            <li>Python</li><li>Django</li><li>PostgreSQL</li><li>Redis</li><li>React</li><li>Docker</li><li>Nginx</li><li>AWS EC2</li><li>Prometheus</li><li>Grafana</li><li>Locust</li>
-          </ul>
-        </section>
-
-        <section>
-          <h4>문제 해결</h4>
-          <ul class="cases">
-            <li><p>소셜 로그인 플랫폼별 사용자 정보 구조 차이로 인한 통합 어려움</p><p class="fix">Custom Adapter 패턴 적용으로 3개 플랫폼 통합 및 JWT 토큰 자동 발급</p></li>
-            <li><p>커뮤니티 이미지 업로드 실패</p><p class="fix">request.FILES 처리 로직 추가 및 UUID 파일명으로 중복 방지</p></li>
-            <li><p>프로덕션 4xx 에러율 29.7% 발생</p><p class="fix">ALLOWED_HOSTS 설정 추가로 정상 요청 차단 해결, JWT 자동 갱신 로직 개선으로 4xx 에러 98% 감소</p></li>
-            <li><p>부하 테스트 시 95%ile 응답 5.9초</p><p class="fix">Redis · Prometheus 메모리 제한 및 캐시 정리로 410ms, 14배 개선</p></li>
-          </ul>
-        </section>
-      </div>
-
-      <div class="project__grid">
-        <section>
-          <h4>생산성 향상</h4>
-          <ul class="list">
-            <li>환경별(개발/프로덕션/모니터링) Docker Compose 파일 분리로 배포 프로세스 자동화</li>
-            <li>drf-spectacular로 API 문서 자동 생성 및 유지보수 시간 단축</li>
-            <li>Prometheus + Grafana 대시보드 구축으로 실시간 성능 모니터링 및 장애 조기 감지</li>
-            <li>Discord 웹훅 알림 연동으로 장애 대응 시간 1분 이내로 단축</li>
-          </ul>
-        </section>
-        <section>
-          <h4>문서화</h4>
-          <ul class="list">
-            <li>API 명세서, DB 스키마 등 기술 문서 작성으로 프로젝트 이해도 향상</li>
-            <li>개발 히스토리 및 트러블슈팅 상세 기록으로 문제 해결 패턴 축적</li>
-            <li>README · 배포 가이드 작성으로 서버 재구성 절차 문서화</li>
-            <li>프로젝트 통계 및 성과 분석 문서화로 개선 방향 명확화</li>
-          </ul>
-        </section>
-      </div>
-
-      <p class="project__link"><a href="https://github.com/thlim008/Pet_Daylight" target="_blank" rel="noopener">github.com/thlim008/Pet_Daylight <span aria-hidden="true">↗</span></a></p>
-
-      <details class="more">
-        <summary>배경 보기 · 고객 니즈와 기회 상황</summary>
-        <div class="project__grid">
+      <div class="case__body">
+        <p class="case__lead">실종·발견 제보를 위치 기반으로 매칭해 잃어버린 반려동물을 빠르게 찾도록 돕는 플랫폼입니다. 생애주기 관리, 병원·미용실 검색, 커뮤니티 기능을 함께 제공합니다. Django + React 풀스택 개발부터 AWS 배포, 모니터링 구축까지 1인으로 진행했습니다.</p>
+        <div class="case__cols">
           <section>
-            <h4>고객 니즈</h4>
+            <h4>문제 해결</h4>
+            <ol class="fixes">
+              <li><p>소셜 로그인 플랫폼별 사용자 정보 구조 차이로 인한 통합 어려움</p><p>Custom Adapter 패턴 적용으로 3개 플랫폼 통합 및 JWT 토큰 자동 발급</p></li>
+              <li><p>커뮤니티 이미지 업로드 실패</p><p>request.FILES 처리 로직 추가 및 UUID 파일명으로 중복 방지</p></li>
+              <li><p>프로덕션 4xx 에러율 29.7% 발생</p><p>ALLOWED_HOSTS 설정 추가로 정상 요청 차단 해결, JWT 자동 갱신 로직 개선으로 4xx 에러 98% 감소</p></li>
+              <li><p>부하 테스트 시 95%ile 응답 5.9초</p><p>Redis · Prometheus 메모리 제한 및 캐시 정리로 410ms, 14배 개선</p></li>
+            </ol>
+          </section>
+          <section>
+            <h4>담당 업무</h4>
             <ul class="list">
+              <li>JWT 인증 및 소셜 로그인 3종 구현 (Kakao, Naver, Google)</li>
+              <li>72개 API 엔드포인트 및 11개 DB 모델 설계</li>
+              <li>React 25+ 페이지 개발, 카카오맵 API 연동</li>
+              <li>Haversine 공식 기반 반경 내 제보 검색</li>
+              <li>AWS EC2 + Docker 배포, SSL/TLS 적용</li>
+              <li>Prometheus + Grafana 모니터링 구축, Discord 웹훅 실시간 알림 연동</li>
+            </ul>
+            <h4>Stack</h4>
+            <ul class="tags"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>Redis</li><li>React</li><li>Docker</li><li>Nginx</li><li>AWS EC2</li><li>Prometheus</li><li>Grafana</li><li>Locust</li></ul>
+            <a class="link" href="https://github.com/thlim008/Pet_Daylight" target="_blank" rel="noopener">github.com/thlim008/Pet_Daylight<i aria-hidden="true">↗</i></a>
+          </section>
+        </div>
+
+        <details class="more">
+          <summary><span>전체 내용 보기</span><i aria-hidden="true"></i></summary>
+          <div class="more__grid">
+            <section><h4>생산성 향상</h4><ul class="list">
+              <li>환경별(개발/프로덕션/모니터링) Docker Compose 파일 분리로 배포 프로세스 자동화</li>
+              <li>drf-spectacular로 API 문서 자동 생성 및 유지보수 시간 단축</li>
+              <li>Prometheus + Grafana 대시보드 구축으로 실시간 성능 모니터링 및 장애 조기 감지</li>
+              <li>Discord 웹훅 알림 연동으로 장애 대응 시간 1분 이내로 단축</li>
+            </ul></section>
+            <section><h4>문서화</h4><ul class="list">
+              <li>API 명세서, DB 스키마 등 기술 문서 작성으로 프로젝트 이해도 향상</li>
+              <li>개발 히스토리 및 트러블슈팅 상세 기록으로 문제 해결 패턴 축적</li>
+              <li>README · 배포 가이드 작성으로 서버 재구성 절차 문서화</li>
+              <li>프로젝트 통계 및 성과 분석 문서화로 개선 방향 명확화</li>
+            </ul></section>
+            <section><h4>고객 니즈</h4><ul class="list">
               <li>실종/발견 정보의 분산으로 인한 골든타임 손실</li>
               <li>초보 보호자를 위한 체계적인 생애주기 가이드 필요</li>
               <li>병원/미용실 정보 접근성 및 관리의 어려움</li>
               <li>위치 기반 실시간 매칭 기능 부재</li>
-            </ul>
-          </section>
-          <section>
-            <h4>기회 상황</h4>
-            <ul class="list">
+            </ul></section>
+            <section><h4>기회 상황</h4><ul class="list">
               <li>Django REST Framework로 빠른 개발과 안정적인 API 구축</li>
               <li>React + Tailwind CSS로 반응형 UI 및 사용자 경험 최적화</li>
               <li>배포 환경에서 발생하는 오류를 직접 분석·해결하며 운영 관점의 디버깅 역량 강화</li>
               <li>Docker + AWS EC2로 컨테이너 기반 배포 및 확장성 확보</li>
-            </ul>
-          </section>
-        </div>
-      </details>
+            </ul></section>
+          </div>
+        </details>
+      </div>
     </article>
 
-    <!-- 2Beats -->
-    <article class="project" id="2beats">
-      <header class="project__head">
-        <p class="project__tag">Side Project 02</p>
-        <h3>2Beats <small>미디어 스트리밍 플랫폼</small></h3>
-        <dl class="meta">
+    <!-- 04 2Beats -->
+    <article class="case" id="2beats">
+      <header class="case__head">
+        <span class="case__no">04</span>
+        <div>
+          <h3 class="case__title">2Beats</h3>
+          <p class="case__sub">미디어 스트리밍 플랫폼</p>
+        </div>
+        <dl class="case__meta">
           <div><dt>기간</dt><dd>2025.12</dd></div>
           <div><dt>인원</dt><dd>5명</dd></div>
           <div><dt>기여도</dt><dd>50%</dd></div>
         </dl>
       </header>
 
-      <p class="project__lead">음악 및 영상 콘텐츠를 업로드·스트리밍할 수 있는 웹 기반 미디어 플랫폼으로, 음악 검색·차트·플레이바 기능과 영상 업로드 자동화 기능을 중심으로 사용자 경험을 강화한 서비스입니다.</p>
-
-      <div class="shots">
+      <div class="case__media case__media--one">
         <figure><img src="assets/img/2beats.jpg" alt="2Beats 대시보드 화면. 업로드, 내 업로드 관리, 플레이리스트, 히스토리 메뉴가 있다" width="940" height="674" loading="lazy"><figcaption>사용자 대시보드</figcaption></figure>
-        <section class="shots__side">
-          <h4>담당 업무</h4>
-          <ul class="list">
-            <li>음악 검색 / 차트 / 플레이바 기능 개발</li>
-            <li>DB 설계 (초기 ERD), 프로젝트 Ver 1.0.0 backend 구축</li>
-            <li>음악 및 영상 업로드 예외처리 로직 구축</li>
-            <li>영상 업로드 시 OpenCV 기반 자동 썸네일 생성 기능 구현</li>
-            <li>프로젝트 스케줄 관리, 배포 환경 디버깅 리드</li>
-            <li>Troubleshooting Log 작성, 발표 자료 작업</li>
-          </ul>
-          <ul class="chips" aria-label="사용 기술">
-            <li>Python</li><li>Django</li><li>PostgreSQL</li><li>AWS S3 (boto3)</li><li>Bootstrap</li><li>Pandas</li><li>Nginx</li><li>OpenCV</li>
-          </ul>
-        </section>
       </div>
 
-      <div class="project__grid">
-        <section>
-          <h4>문제 해결</h4>
-          <ul class="cases">
-            <li><p>음악·영상 업로드 시 포맷 오류·업로드 실패로 서비스가 중단되는 문제</p><p class="fix">업로드 예외 처리 로직을 구축해 실패 시에도 서비스가 유지되도록 개선</p></li>
-            <li><p>영상마다 썸네일을 직접 등록해야 하는 번거로움</p><p class="fix">OpenCV로 업로드 시 프레임을 추출해 썸네일 자동 생성</p></li>
-            <li><p>배포 환경에서만 발생하는 오류</p><p class="fix">배포 디버깅을 맡아 원인을 추적하고 Troubleshooting Log로 정리</p></li>
-          </ul>
-        </section>
-        <section>
-          <h4>생산성 · 협업</h4>
-          <ul class="list">
-            <li>초기 ERD 설계로 Ver 1.0.0 백엔드 스키마를 먼저 확정해 기능 개발 기준점 마련</li>
-            <li>음악 검색·차트·재생 바 기능의 공통 로직 모듈화</li>
-            <li>프로젝트 일정 관리로 기능별 마감 공유, 주간 회의로 진행 상황과 기술 이슈 공유</li>
-            <li>Troubleshooting Log를 팀에 공유해 같은 오류 재발 방지</li>
-          </ul>
-        </section>
-      </div>
-
-      <p class="project__link"><a href="https://github.com/thlim008/2Beats" target="_blank" rel="noopener">github.com/thlim008/2Beats <span aria-hidden="true">↗</span></a></p>
-
-      <details class="more">
-        <summary>배경 보기 · 고객 니즈와 기회 상황</summary>
-        <div class="project__grid">
+      <div class="case__body">
+        <p class="case__lead">음악 및 영상 콘텐츠를 업로드·스트리밍할 수 있는 웹 기반 미디어 플랫폼으로, 음악 검색·차트·플레이바 기능과 영상 업로드 자동화 기능을 중심으로 사용자 경험을 강화한 서비스입니다.</p>
+        <div class="case__cols">
           <section>
-            <h4>고객 니즈</h4>
+            <h4>문제 해결</h4>
+            <ol class="fixes">
+              <li><p>음악·영상 업로드 시 포맷 오류·업로드 실패로 서비스가 중단되는 문제</p><p>업로드 예외 처리 로직을 구축해 실패 시에도 서비스가 유지되도록 개선</p></li>
+              <li><p>영상마다 썸네일을 직접 등록해야 하는 번거로움</p><p>OpenCV로 업로드 시 프레임을 추출해 썸네일 자동 생성</p></li>
+              <li><p>배포 환경에서만 발생하는 오류</p><p>배포 디버깅을 맡아 원인을 추적하고 Troubleshooting Log로 정리</p></li>
+            </ol>
+          </section>
+          <section>
+            <h4>담당 업무</h4>
             <ul class="list">
+              <li>음악 검색 / 차트 / 플레이바 기능 개발</li>
+              <li>DB 설계 (초기 ERD), 프로젝트 Ver 1.0.0 backend 구축</li>
+              <li>음악 및 영상 업로드 예외처리 로직 구축</li>
+              <li>영상 업로드 시 OpenCV 기반 자동 썸네일 생성 기능 구현</li>
+              <li>프로젝트 스케줄 관리, 배포 환경 디버깅 리드</li>
+              <li>Troubleshooting Log 작성, 발표 자료 작업</li>
+            </ul>
+            <h4>Stack</h4>
+            <ul class="tags"><li>Python</li><li>Django</li><li>PostgreSQL</li><li>AWS S3 (boto3)</li><li>Bootstrap</li><li>Pandas</li><li>Nginx</li><li>OpenCV</li></ul>
+            <a class="link" href="https://github.com/thlim008/2Beats" target="_blank" rel="noopener">github.com/thlim008/2Beats<i aria-hidden="true">↗</i></a>
+          </section>
+        </div>
+
+        <details class="more">
+          <summary><span>전체 내용 보기</span><i aria-hidden="true"></i></summary>
+          <div class="more__grid">
+            <section><h4>생산성 · 협업</h4><ul class="list">
+              <li>초기 ERD 설계로 Ver 1.0.0 백엔드 스키마를 먼저 확정해 기능 개발 기준점 마련</li>
+              <li>음악 검색·차트·재생 바 기능의 공통 로직 모듈화</li>
+              <li>프로젝트 일정 관리로 기능별 마감 공유, 주간 회의로 진행 상황과 기술 이슈 공유</li>
+              <li>Troubleshooting Log를 팀에 공유해 같은 오류 재발 방지</li>
+            </ul></section>
+            <section><h4>고객 니즈</h4><ul class="list">
               <li>음악 및 영상 콘텐츠를 한 플랫폼에서 탐색·재생·관리하고 싶은 사용자 요구</li>
               <li>음악 검색, 인기 차트 등 콘텐츠 발견 기능 강화 필요</li>
               <li>영상 업로드 시 썸네일 생성 등 번거로운 작업 자동화 요구</li>
               <li>안정적인 업로드 및 재생을 위한 예외 처리 및 서비스 안정성 확보</li>
-            </ul>
-          </section>
-          <section>
-            <h4>기회 상황</h4>
-            <ul class="list">
+            </ul></section>
+            <section><h4>기회 상황</h4><ul class="list">
               <li>초기 서비스 구조 설계 단계에서 DB 및 핵심 기능을 주도적으로 설계한 경험</li>
               <li>미디어 업로드 및 스트리밍 특성상 발생하는 다양한 예외 상황 처리 경험</li>
               <li>배포 환경에서 발생하는 오류를 직접 분석·해결하며 운영 관점의 디버깅 역량 강화</li>
               <li>팀 내 기술 이슈를 정리하여 Troubleshooting Log로 문서화</li>
-            </ul>
-          </section>
-        </div>
-      </details>
+            </ul></section>
+          </div>
+        </details>
+      </div>
     </article>
   </div>
 </section>
 
-<!-- ───────── 경험 · 교육 ───────── -->
-<section class="section section--soft" id="experience">
+<!-- ───────── About ───────── -->
+<section class="about" id="about">
   <div class="wrap">
-    <header class="section__head">
-      <p class="eyebrow">Experience &amp; Education</p>
-      <h2>경험 · 교육</h2>
+    <header class="head">
+      <h2 class="title lines"><span class="line"><span>About</span></span></h2>
+      <p class="head__note">역량 · 경력 · 경험</p>
     </header>
 
-    <div class="two">
-      <section>
-        <h3 class="two__title">사회경험</h3>
-        <ul class="rows">
-          <li><div><strong>DNP 연구실 대표 학생</strong><span>군산대학교</span></div><time>2022.05 – 2023.10</time></li>
-          <li><div><strong>초등 심화융합교육과정 조교</strong><span>군산대학교 과학영재교육원</span></div><time>2022.08 – 2022.09</time></li>
-          <li><div><strong>중등 사사과정 조교</strong><span>군산대학교 과학영재교육원</span></div><time>2021.11 – 2023.01</time></li>
-          <li><div><strong>DAD 연구실 학부 연구생</strong><span>군산대학교</span></div><time>2021.02 – 2022.05</time></li>
-        </ul>
-      </section>
-      <section>
-        <h3 class="two__title">교육</h3>
-        <ul class="rows">
-          <li>
-            <div>
-              <strong>전북 · 경북 AI 클러스터 e-mobility 도메인 ESAC 과정</strong>
-              <span>군산대학교 LINC+ 사업단</span>
-              <p>전기자동차 및 모빌리티 서비스 개념 · 수요기반 모빌리티 모델링 실습 · 자율주행 시스템 구성</p>
-            </div>
-            <time>2022.08 – 2023.09</time>
-          </li>
-          <li>
-            <div>
-              <strong>CCNA 자격증 교육</strong>
-              <span>군산대학교</span>
-              <p>네트워크 기초 및 라우팅 &amp; 스위칭 구성 · WAN 기술 · 네트워크 보안 IP 서비스 · CCNA 자격증 취득</p>
-            </div>
-            <time>2018.12 – 2019.02</time>
-          </li>
-        </ul>
-      </section>
+    <div class="tbl">
+      <h3 class="tbl__label">Skills</h3>
+      <ul class="rows">
+        <li><strong>Java</strong><p>Spring Boot 기반 REST API · WebSocket 서버 개발. 의료 모니터링 시스템에 실무 적용했습니다.</p></li>
+        <li><strong>Python</strong><p>Django REST Framework 기반 백엔드 개발(API 72개), Redis 캐시·Locust 부하 테스트로 성능 개선, OpenRouter API 연동 챗봇 구현.</p></li>
+        <li><strong>C, C++</strong><p>SECS/GEM 기반 반도체 설비 통신 로직 설계. 자동화 설비 데이터 처리 프로젝트 4건에 실무 적용했습니다.</p></li>
+        <li><strong>Database</strong><p>스키마 설계 및 실무·개인 프로젝트 다수 적용. PostgreSQL 잠금으로 동시성 결함을 해결한 경험이 있습니다.</p></li>
+        <li><strong>AWS</strong><p>EC2 인스턴스 구성 및 Nginx 리버스 프록시 설정으로 개인 프로젝트를 직접 배포·운영합니다.</p></li>
+        <li><strong>Teamwork</strong><p>현장에서 설비 엔지니어 및 MES 팀과 협업하여 시스템 구축. 연구실 활동(DNP, DAD)과 초등·중등 조교 경험으로 기술 공유와 멘토링. GitHub 기반 협업 프로젝트 3건, 코드 리뷰 및 이슈 관리 경험.</p></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <h3 class="tbl__label">Career</h3>
+      <ul class="rows rows--time">
+        <li>
+          <time>2026.09 — 2026.11</time>
+          <div><strong>코어솔루션</strong><span>웹 풀스택 개발 인턴 · 개발팀</span>
+            <p>요양병원 침상 모니터링 시스템 개발, LLM 분석 챗봇 연동. 동시성 결함 2건·알림 누락 해결, 테스트 700여 건 자동화.</p></div>
+        </li>
+        <li>
+          <time>2023.11 — 2025.05</time>
+          <div><strong>(주)게스</strong><span>응용 소프트웨어 개발자 · 응용팀 사원</span>
+            <p>C/C++ 기반 반도체 장비 CIM SW 개발 (4개 프로젝트 참여). 상위 보고 로직 수정으로 데이터 정합성 30% → 99% 개선.</p></div>
+        </li>
+        <li>
+          <time>2018.03 — 2024.02</time>
+          <div><strong>군산대학교</strong><span>컴퓨터정보공학과 졸업</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <h3 class="tbl__label">Experience</h3>
+      <ul class="rows rows--time">
+        <li><time>2022.05 — 2023.10</time><div><strong>DNP 연구실 대표 학생</strong><span>군산대학교</span></div></li>
+        <li><time>2022.08 — 2022.09</time><div><strong>초등 심화융합교육과정 조교</strong><span>군산대학교 과학영재교육원</span></div></li>
+        <li><time>2021.11 — 2023.01</time><div><strong>중등 사사과정 조교</strong><span>군산대학교 과학영재교육원</span></div></li>
+        <li><time>2021.02 — 2022.05</time><div><strong>DAD 연구실 학부 연구생</strong><span>군산대학교</span></div></li>
+      </ul>
+    </div>
+
+    <div class="tbl">
+      <h3 class="tbl__label">Training</h3>
+      <ul class="rows rows--time">
+        <li><time>2022.08 — 2023.09</time><div><strong>전북 · 경북 AI 클러스터 e-mobility 도메인 ESAC 과정</strong><span>군산대학교 LINC+ 사업단</span>
+          <p>전기자동차 및 모빌리티 서비스 개념 · 수요기반 모빌리티 모델링 실습 · 자율주행 시스템 구성</p></div></li>
+        <li><time>2018.12 — 2019.02</time><div><strong>CCNA 자격증 교육</strong><span>군산대학교</span>
+          <p>네트워크 기초 및 라우팅 &amp; 스위칭 구성 · WAN 기술 · 네트워크 보안 IP 서비스 · CCNA 자격증 취득</p></div></li>
+      </ul>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ───────── 연락처 ───────── -->
+<!-- ───────── Contact ───────── -->
 <footer class="contact" id="contact">
-  <div class="wrap contact__in">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2>함께 일할 풀스택 개발자를 찾고 계신가요?</h2>
-      <p class="contact__sub">전북 전주시에 거주하며, 수도권·대전 근무가 가능합니다.</p>
-    </div>
-    <ul class="contact__list">
-      <li><a href="mailto:thlim008@naver.com"><span>Email</span><b>thlim008@naver.com</b></a></li>
-      <li><a href="https://github.com/thlim008" target="_blank" rel="noopener"><span>GitHub</span><b>github.com/thlim008</b></a></li>
+  <div class="wrap">
+    <p class="contact__kicker">Contact</p>
+    <a class="contact__mail" href="mailto:thlim008@naver.com"><span>thlim008@naver.com</span><i aria-hidden="true">↗</i></a>
+    <ul class="contact__grid">
+      <li><span>GitHub</span><a href="https://github.com/thlim008" target="_blank" rel="noopener">github.com/thlim008</a></li>
+      <li><span>Location</span><b>전북 전주시 · 수도권·대전 근무 가능</b></li>
     </ul>
-  </div>
-  <div class="wrap contact__foot">
-    <span>© 2026 임규현 (Lim Kyu Hyeon)</span>
-    <a href="#top">맨 위로 ↑</a>
+    <div class="contact__foot">
+      <span>© 2026 임규현 Lim Kyu Hyeon</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
