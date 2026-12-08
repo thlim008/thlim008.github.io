@@ -270,7 +270,7 @@ i { font-style: normal; }
 }
 .contact__mail span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; padding-bottom: 0.04em; transition: background-size .9s var(--ease); }
 .contact__mail i { font-size: 0.5em; font-weight: 400; color: var(--accent); transition: transform .6s var(--ease); }
-.contact__grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(56px, 8vw, 120px); border-top: 1px solid var(--line); }
+.contact__grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: clamp(56px, 8vw, 120px); border-top: 1px solid var(--line); }
 .contact__grid li { padding: 26px 24px 30px 0; }
 .contact__grid li + li { padding-left: 24px; border-left: 1px solid var(--line); }
 .contact__grid span { display: block; margin-bottom: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
