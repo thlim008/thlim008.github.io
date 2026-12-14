@@ -12,7 +12,7 @@
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=17">
+<link rel="stylesheet" href="assets/css/style.css?v=18">
 </head>
 <body>
 
@@ -152,7 +152,7 @@
               <li><p>관리자 두 명이 서로를 동시에 비활성화하면 관리자 0명이 되는 문제</p><p>PostgreSQL advisory lock으로 관리자 수 변경을 순서대로 처리, 격리 DB 동시성 재현 시험으로 검증</p></li>
               <li><p>배정 해제와 ‘건너뜀’이 겹치면 끝난 배정에 과업이 남는 문제</p><p>배정·과업 잠금 순서를 통일하고 잠금 강도를 낮춰(FOR NO KEY UPDATE) 교착(Deadlock) 없이 해결</p></li>
               <li><p>알림이 많이 쌓이거나 응답이 늦게 오면 새 알림이 사라짐</p><p>커서(Cursor) 기반 이어받기 + 요청 순번으로 최신 응답만 반영해 실시간 알림 유실 방지</p></li>
-              <li><p>팝업 안에서 PDF 출력 시 150행이 1쪽으로 잘림</p><p>인쇄 문서를 팝업 밖으로 분리해 7쪽 전체 정상 출력</p></li>
+              <li><p>LoRa 무선 구간에서 센서 값이 빠져도 서버가 알 수 없던 문제</p><p>센서 노드 송신 순번을 함께 받아 건너뛴 순번을 누락으로 기록, 순번이 줄면 노드 재시작으로 보고 기준만 재설정</p></li>
             </ol>
           </section>
           <section>
@@ -416,9 +416,9 @@
           <section>
             <h4>문제 해결</h4>
             <ol class="fixes">
-              <li><p>음악·영상 업로드 시 포맷 오류·업로드 실패로 서비스가 중단되는 문제</p><p>업로드 예외 처리 로직을 구축해 실패 시에도 서비스가 유지되도록 개선</p></li>
+              <li><p>AWS 배포 환경에서 업로드 폼을 뒤로 가기만 해도 음악·영상이 DB에 저장되는 문제</p><p>파일을 세션 임시 저장으로 분리해 저장 버튼에서만 DB에 반영, 남는 임시 파일은 default_storage.delete로 자동 정리</p></li>
               <li><p>영상마다 썸네일을 직접 등록해야 하는 번거로움</p><p>OpenCV로 업로드 시 프레임을 추출해 썸네일 자동 생성</p></li>
-              <li><p>배포 환경에서만 발생하는 오류</p><p>배포 디버깅을 맡아 원인을 추적하고 Troubleshooting Log로 정리</p></li>
+              <li><p>AWS 환경에서 대용량 음악·영상 업로드가 거부되는 문제</p><p>Nginx client_max_body_size를 500M으로 조정해 업로드 허용, 배포 오류는 Troubleshooting Log로 정리해 팀에 공유</p></li>
             </ol>
           </section>
           <section>
@@ -476,7 +476,7 @@
     <div class="tbl" id="experience">
       <h3 class="tbl__label">Experience</h3>
       <ul class="rows rows--time">
-        <li id="teamwork"><time>2024.01 — 2025.05</time><div><strong>Teamwork</strong><span>협업 · 기술 공유</span>
+        <li id="teamwork"><time>2021 — 2026</time><div><strong>Teamwork</strong><span>협업 · 기술 공유</span>
           <p>현장에서 설비 엔지니어 및 MES 팀과 협업하여 시스템 구축. 연구실 활동(DNP, DAD)과 초등·중등 조교 경험으로 기술 공유와 멘토링. GitHub 기반 협업 프로젝트 3건, 코드 리뷰 및 이슈 관리 경험.</p></div></li>
         <li><time>2022.05 — 2023.10</time><div><strong>DNP 연구실 대표 학생</strong><span>군산대학교</span></div></li>
         <li><time>2022.08 — 2022.09</time><div><strong>초등 심화융합교육과정 조교</strong><span>군산대학교 과학영재교육원</span></div></li>
@@ -520,6 +520,6 @@
 
 <a class="totop" href="#top" aria-label="맨 위로 올라가기"><i aria-hidden="true">↑</i></a>
 
-<script src="assets/js/main.js?v=17"></script>
+<script src="assets/js/main.js?v=18"></script>
 </body>
 </html>
