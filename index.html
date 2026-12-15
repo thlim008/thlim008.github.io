@@ -12,7 +12,7 @@
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=19">
+<link rel="stylesheet" href="assets/css/style.css?v=20">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
+      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf?v=20" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
     </nav>
   </div>
 </header>
@@ -81,15 +81,15 @@
             <span class="ov__name"><strong>H사 CIM</strong><em>실무 · (주)게스</em><small>설비–MES 실시간 데이터 수집 파이프라인</small></span>
             <span class="ov__kpi"><b><span data-count="99" data-from="30">99</span><i>%</i></b><small>데이터 정합성 30% → 99%</small></span>
           </a></li>
-          <li><a href="#petdaylight">
+          <li><a href="#phonenas">
             <span class="ov__no">03</span>
+            <span class="ov__name"><strong>PhoneNAS</strong><em>개인 · 개발 중</em><small>NAS · 웹 서버 보안 백엔드 (Go)</small></span>
+            <span class="ov__kpi"><b><span data-count="20">20</span><i>/25</i></b><small>보안 테스트 통과</small></span>
+          </a></li>
+          <li><a href="#petdaylight">
+            <span class="ov__no">04</span>
             <span class="ov__name"><strong>Pet Daylight</strong><em>개인 · 1인 개발</em><small>실종 반려동물 매칭 플랫폼 · <b>최우수상</b></small></span>
             <span class="ov__kpi"><b><span data-count="14">14</span><i>배</i></b><small>응답 5.9초 → 410ms</small></span>
-          </a></li>
-          <li><a href="#2beats">
-            <span class="ov__no">04</span>
-            <span class="ov__name"><strong>2Beats</strong><em>팀 · 5인</em><small>미디어 스트리밍 플랫폼</small></span>
-            <span class="ov__kpi"><b><span data-count="50">50</span><i>%</i></b><small>기여도 · 백엔드 구축</small></span>
           </a></li>
         </ol>
       </section>
@@ -306,10 +306,90 @@
       </div>
     </article>
 
-    <!-- 03 Pet Daylight -->
-    <article class="case" id="petdaylight">
+    <!-- 03 PhoneNAS -->
+    <article class="case" id="phonenas">
       <header class="case__head">
         <span class="case__no">03</span>
+        <div>
+          <h3 class="case__title">PhoneNAS</h3>
+          <p class="case__sub">중고 Android 폰 · PC 한 대로 쓰는 NAS · 웹 서버 · 개발 중</p>
+        </div>
+        <dl class="case__meta">
+          <div><dt>기간</dt><dd>2026.12 — 진행 중</dd></div>
+          <div><dt>인원</dt><dd>1명 (개인)</dd></div>
+          <div><dt>진행</dt><dd>Go 코어 단계</dd></div>
+        </dl>
+      </header>
+
+      <div class="case__media">
+        <figure class="diagram" aria-label="PhoneNAS 구조: 호스트 앱이 내부 브리지로 Go 코어를 제어하고, Go 코어는 SQLite와 파일 저장소를 관리한다">
+          <div class="diagram__node">
+            <span class="diagram__kicker">Host App</span>
+            <strong>Android APK · PC 트레이</strong>
+            <span>프로세스 감시 · 재시작<br>관리 주소 발급</span>
+          </div>
+          <div class="diagram__link">
+            <span>제어 요청 <i aria-hidden="true">→</i></span>
+            <em>127.0.0.1 내부 브리지</em>
+            <span><i aria-hidden="true">←</i> 상태 · 응답</span>
+          </div>
+          <div class="diagram__node diagram__node--me">
+            <span class="diagram__kicker">담당 영역</span>
+            <strong>Go 코어</strong>
+            <span>순수 Go 단일 바이너리</span>
+            <ul>
+              <li>리스너 6개 분리 (파일 · 웹 · 관리 · 브리지)</li>
+              <li>인증 · 저장소 · 색인 · WebDAV</li>
+              <li>보안 테스트 25종 선작성</li>
+            </ul>
+          </div>
+          <div class="diagram__link">
+            <span>파일 · 메타데이터 <i aria-hidden="true">→</i></span>
+            <em>SQLite (WAL) · FTS5</em>
+            <span><i aria-hidden="true">←</i> 색인 · 검색</span>
+          </div>
+          <div class="diagram__node">
+            <span class="diagram__kicker">Storage</span>
+            <strong>DB · 파일 저장소</strong>
+            <span>쓰기 연결 1 + 읽기 풀 4<br>DB와 저장소 경로 분리</span>
+          </div>
+          <figcaption>외부 접속 여부를 IP가 아니라 들어온 리스너로 판단</figcaption>
+        </figure>
+      </div>
+
+      <div class="case__body">
+        <p class="case__lead">중고 Android 폰(또는 PC) 한 대를 파일 NAS · 웹 서버 · 필요할 때만 여는 관리 서버로 쓰는 프로그램입니다. 외부 접속 여부를 IP로 추측하지 않고 어느 리스너로 들어왔는지로 판단하도록 리스너 6개를 분리했고, 보안 테스트 25종을 먼저 작성한 뒤 하나씩 통과시키는 방식으로 Go 코어를 개발하고 있습니다.</p>
+        <div class="case__cols">
+          <section>
+            <h4>문제 해결</h4>
+            <ol class="fixes">
+              <li><p>접속 IP로 내부·외부를 가르면 프록시 헤더 위조로 외부 요청이 내부로 위장될 수 있음</p><p>내부·외부 리스너를 분리하고, 내부 리스너에 프록시 헤더(X-Forwarded-For 등)가 있거나 LAN 밖 주소면 403으로 차단</p></li>
+              <li><p>리버스 프록시 기능이 내부망 요청 위조(SSRF) · DNS 리바인딩 통로가 될 수 있음</p><p>연결 직전(DialContext)에 실제 IP를 다시 검사하고 자기 리스너 포트로의 요청을 차단</p></li>
+              <li><p>Windows 디렉터리 정션으로 저장소 밖 파일에 접근하는 경로 우회</p><p>GetFinalPathNameByHandle로 최종 실제 경로를 해석해 저장소 경계를 다시 검사</p></li>
+              <li><p>감사 로그 종료(Close)와 비우기(Flush)가 겹치면 영구 대기</p><p>종료 신호 분기를 추가하고 동시성 회귀 테스트로 재발 방지</p></li>
+            </ol>
+          </section>
+          <section>
+            <h4>담당 업무</h4>
+            <ul class="list">
+              <li><b>보안 구조</b>리스너별 미들웨어 순서 고정 (Host 허용 목록 → 리스너 정책 → 쿠키 격리 → CSRF · 인증)</li>
+              <li><b>인증</b>Argon2id 비밀번호, 14일 슬라이딩 세션, 승인 기기 관리, Rate Limiter, WebDAV 앱 비밀번호</li>
+              <li><b>저장소 · 검색</b>용량 예약 · 이어 올리기 · 휴지통, SQLite FTS5 trigram 검색</li>
+              <li><b>테스트</b>보안 테스트 25종 중 20종 통과, Go 테스트 함수 121개</li>
+              <li><b>기기 보호</b>접속 시각 · 일반 로그는 배치 커밋해 eMMC 쓰기 절감, 보안 이벤트만 즉시 기록</li>
+            </ul>
+            <h4>Stack</h4>
+            <ul class="tags"><li>Go</li><li>SQLite (WAL · FTS5)</li><li>WebDAV</li><li>Argon2id</li><li>Android</li></ul>
+            <p class="note">개발 중인 개인 프로젝트로 저장소는 비공개입니다</p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 Pet Daylight -->
+    <article class="case" id="petdaylight">
+      <header class="case__head">
+        <span class="case__no">04</span>
         <div>
           <h3 class="case__title">Pet Daylight</h3>
           <p class="case__src">멋쟁이사자처럼 파이썬 부트캠프 1기 최종 프로젝트 · 최우수상 (1인 개발)</p>
@@ -391,10 +471,10 @@
       </div>
     </article>
 
-    <!-- 04 2Beats -->
+    <!-- 05 2Beats -->
     <article class="case" id="2beats">
       <header class="case__head">
-        <span class="case__no">04</span>
+        <span class="case__no">05</span>
         <div>
           <h3 class="case__title">2Beats</h3>
           <p class="case__sub">미디어 스트리밍 플랫폼</p>
@@ -462,86 +542,6 @@
         </details>
       </div>
     </article>
-
-    <!-- 05 PhoneNAS -->
-    <article class="case" id="phonenas">
-      <header class="case__head">
-        <span class="case__no">05</span>
-        <div>
-          <h3 class="case__title">PhoneNAS</h3>
-          <p class="case__sub">중고 Android 폰 · PC 한 대로 쓰는 NAS · 웹 서버 · 개발 중</p>
-        </div>
-        <dl class="case__meta">
-          <div><dt>기간</dt><dd>2026.12 — 진행 중</dd></div>
-          <div><dt>인원</dt><dd>1명 (개인)</dd></div>
-          <div><dt>진행</dt><dd>Go 코어 단계</dd></div>
-        </dl>
-      </header>
-
-      <div class="case__media">
-        <figure class="diagram" aria-label="PhoneNAS 구조: 호스트 앱이 내부 브리지로 Go 코어를 제어하고, Go 코어는 SQLite와 파일 저장소를 관리한다">
-          <div class="diagram__node">
-            <span class="diagram__kicker">Host App</span>
-            <strong>Android APK · PC 트레이</strong>
-            <span>프로세스 감시 · 재시작<br>관리 주소 발급</span>
-          </div>
-          <div class="diagram__link">
-            <span>제어 요청 <i aria-hidden="true">→</i></span>
-            <em>127.0.0.1 내부 브리지</em>
-            <span><i aria-hidden="true">←</i> 상태 · 응답</span>
-          </div>
-          <div class="diagram__node diagram__node--me">
-            <span class="diagram__kicker">담당 영역</span>
-            <strong>Go 코어</strong>
-            <span>순수 Go 단일 바이너리</span>
-            <ul>
-              <li>리스너 6개 분리 (파일 · 웹 · 관리 · 브리지)</li>
-              <li>인증 · 저장소 · 색인 · WebDAV</li>
-              <li>보안 테스트 25종 선작성</li>
-            </ul>
-          </div>
-          <div class="diagram__link">
-            <span>파일 · 메타데이터 <i aria-hidden="true">→</i></span>
-            <em>SQLite (WAL) · FTS5</em>
-            <span><i aria-hidden="true">←</i> 색인 · 검색</span>
-          </div>
-          <div class="diagram__node">
-            <span class="diagram__kicker">Storage</span>
-            <strong>DB · 파일 저장소</strong>
-            <span>쓰기 연결 1 + 읽기 풀 4<br>DB와 저장소 경로 분리</span>
-          </div>
-          <figcaption>외부 접속 여부를 IP가 아니라 들어온 리스너로 판단</figcaption>
-        </figure>
-      </div>
-
-      <div class="case__body">
-        <p class="case__lead">중고 Android 폰(또는 PC) 한 대를 파일 NAS · 웹 서버 · 필요할 때만 여는 관리 서버로 쓰는 프로그램입니다. 외부 접속 여부를 IP로 추측하지 않고 어느 리스너로 들어왔는지로 판단하도록 리스너 6개를 분리했고, 보안 테스트 25종을 먼저 작성한 뒤 하나씩 통과시키는 방식으로 Go 코어를 개발하고 있습니다.</p>
-        <div class="case__cols">
-          <section>
-            <h4>문제 해결</h4>
-            <ol class="fixes">
-              <li><p>접속 IP로 내부·외부를 가르면 프록시 헤더 위조로 외부 요청이 내부로 위장될 수 있음</p><p>내부·외부 리스너를 분리하고, 내부 리스너에 프록시 헤더(X-Forwarded-For 등)가 있거나 LAN 밖 주소면 403으로 차단</p></li>
-              <li><p>리버스 프록시 기능이 내부망 요청 위조(SSRF) · DNS 리바인딩 통로가 될 수 있음</p><p>연결 직전(DialContext)에 실제 IP를 다시 검사하고 자기 리스너 포트로의 요청을 차단</p></li>
-              <li><p>Windows 디렉터리 정션으로 저장소 밖 파일에 접근하는 경로 우회</p><p>GetFinalPathNameByHandle로 최종 실제 경로를 해석해 저장소 경계를 다시 검사</p></li>
-              <li><p>감사 로그 종료(Close)와 비우기(Flush)가 겹치면 영구 대기</p><p>종료 신호 분기를 추가하고 동시성 회귀 테스트로 재발 방지</p></li>
-            </ol>
-          </section>
-          <section>
-            <h4>담당 업무</h4>
-            <ul class="list">
-              <li><b>보안 구조</b>리스너별 미들웨어 순서 고정 (Host 허용 목록 → 리스너 정책 → 쿠키 격리 → CSRF · 인증)</li>
-              <li><b>인증</b>Argon2id 비밀번호, 14일 슬라이딩 세션, 승인 기기 관리, Rate Limiter, WebDAV 앱 비밀번호</li>
-              <li><b>저장소 · 검색</b>용량 예약 · 이어 올리기 · 휴지통, SQLite FTS5 trigram 검색</li>
-              <li><b>테스트</b>보안 테스트 25종 중 20종 통과, Go 테스트 함수 121개</li>
-              <li><b>기기 보호</b>접속 시각 · 일반 로그는 배치 커밋해 eMMC 쓰기 절감, 보안 이벤트만 즉시 기록</li>
-            </ul>
-            <h4>Stack</h4>
-            <ul class="tags"><li>Go</li><li>SQLite (WAL · FTS5)</li><li>WebDAV</li><li>Argon2id</li><li>Android</li></ul>
-            <p class="note">개발 중인 개인 프로젝트로 저장소는 비공개입니다</p>
-          </section>
-        </div>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -592,7 +592,7 @@
     </ul>
     <div class="contact__foot">
       <span>© 2026 임규현 Lim Kyu Hyeon</span>
-      <a href="assets/LimKyuHyeon_Portfolio.pdf" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
+      <a href="assets/LimKyuHyeon_Portfolio.pdf?v=20" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
@@ -600,6 +600,6 @@
 
 <a class="totop" href="#top" aria-label="맨 위로 올라가기"><i aria-hidden="true">↑</i></a>
 
-<script src="assets/js/main.js?v=19"></script>
+<script src="assets/js/main.js?v=20"></script>
 </body>
 </html>
