@@ -12,7 +12,7 @@
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=24">
+<link rel="stylesheet" href="assets/css/style.css?v=25">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf?v=24" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
+      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf?v=25" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
     </nav>
   </div>
 </header>
@@ -82,7 +82,7 @@
           </a></li>
           <li><a href="#phonenas">
             <span class="ov__no">03</span>
-            <span class="ov__name"><strong>PhoneNAS</strong><em>개인 · 개발 중</em><small>NAS · 웹 서버 보안 백엔드 (Go)</small></span>
+            <span class="ov__name"><strong>PhoneNAS</strong><em>개인 · 실기기 검증 중</em><small>NAS · 웹 서버 보안 백엔드 (Go)</small></span>
             <span class="ov__kpi"><b><span data-count="25">25</span><i>/25</i></b><small>보안 테스트 전부 통과</small></span>
           </a></li>
           <li><a href="#petdaylight">
@@ -311,12 +311,12 @@
         <span class="case__no">03</span>
         <div>
           <h3 class="case__title">PhoneNAS</h3>
-          <p class="case__sub">중고 Android 폰 · PC 한 대로 쓰는 NAS · 웹 서버 · 개발 중</p>
+          <p class="case__sub">중고 Android 폰 · PC 한 대로 쓰는 NAS · 웹 서버 · 실기기 검증 중</p>
         </div>
         <dl class="case__meta">
           <div><dt>기간</dt><dd>2026.12 — 진행 중</dd></div>
           <div><dt>인원</dt><dd>1명 (개인)</dd></div>
-          <div><dt>진행</dt><dd>Go 코어 · 파일 UI 완료</dd></div>
+          <div><dt>진행</dt><dd>개발 완료 · 실기기 검증 중</dd></div>
         </dl>
       </header>
 
@@ -326,7 +326,7 @@
       </div>
 
       <div class="case__body">
-        <p class="case__lead">중고 Android 폰(또는 PC) 한 대를 파일 NAS · 웹 서버 · 필요할 때만 여는 관리 서버로 쓰는 프로그램입니다. 외부 접속 여부를 IP로 추측하지 않고 어느 리스너로 들어왔는지로 판단하도록 리스너 6개를 분리했고, 보안 테스트 25종을 먼저 작성한 뒤 하나씩 통과시키는 방식으로 Go 코어와 파일 UI 5탭을 완성했고, 지금은 관리 화면을 만들고 있습니다.</p>
+        <p class="case__lead">중고 Android 폰(또는 PC) 한 대를 파일 NAS · 웹 서버 · 필요할 때만 여는 관리 서버로 쓰는 프로그램입니다. 외부 접속 여부를 IP로 추측하지 않고 어느 리스너로 들어왔는지로 판단하도록 리스너 6개를 분리했고, 보안 테스트 25종을 먼저 작성한 뒤 하나씩 통과시키는 방식으로 Go 코어부터 웹 UI · Android 앱까지 개발을 마치고 실제 폰(갤럭시 Z 폴드5)에서 검증 중입니다.</p>
         <div class="case__cols">
           <section>
             <h4>문제 해결</h4>
@@ -335,6 +335,7 @@
               <li><p>리버스 프록시 기능이 내부망 요청 위조(SSRF) · DNS 리바인딩 통로가 될 수 있음</p><p>연결 직전(DialContext)에 실제 IP를 다시 검사하고 자기 리스너 포트로의 요청을 차단</p></li>
               <li><p>Windows 디렉터리 정션으로 저장소 밖 파일에 접근하는 경로 우회</p><p>GetFinalPathNameByHandle로 최종 실제 경로를 해석해 저장소 경계를 다시 검사</p></li>
               <li><p>감사 로그 종료(Close)와 비우기(Flush)가 겹치면 영구 대기</p><p>종료 신호 분기를 추가하고 동시성 회귀 테스트로 재발 방지</p></li>
+            <li><p>다운로드 횟수 제한 공유 링크를 부분 요청(Range)으로 반복 받으면 횟수가 줄지 않음</p><p>코드 리뷰에서 찾아 부분 요청도 횟수에 반영, 회귀 테스트 추가</p></li>
             </ol>
           </section>
           <section>
@@ -343,12 +344,14 @@
               <li><b>보안 구조</b>리스너별 미들웨어 순서 고정 (Host 허용 목록 → 리스너 정책 → 쿠키 격리 → CSRF · 인증)</li>
               <li><b>인증</b>Argon2id 비밀번호, 14일 슬라이딩 세션, 승인 기기 관리, Rate Limiter, WebDAV 앱 비밀번호</li>
               <li><b>저장소 · 검색</b>용량 예약 · 이어 올리기 · 휴지통, SQLite FTS5 trigram 검색</li>
-              <li><b>테스트</b>보안 테스트 25종 전부 통과, Go 테스트 함수 143개, CI에서 gofmt · vet · race 검사와 3개 OS 빌드</li>
+              <li><b>테스트</b>보안 테스트 25종 전부 통과, Go 테스트 함수 159개, CI에서 gofmt · vet · race 검사와 3개 OS 빌드</li>
+              <li><b>코드 리뷰</b>자동 리뷰 반려 13건(권한 우회 · 교착 · 이식성) 전부 수정하고 회귀 테스트 추가</li>
+              <li><b>앱</b>Windows 트레이, Android(Kotlin) 포그라운드 서비스 래퍼 · 부팅 후 자동 시작</li>
               <li><b>기기 보호</b>접속 시각 · 일반 로그는 배치 커밋해 eMMC 쓰기 절감, 보안 이벤트만 즉시 기록</li>
             </ul>
             <h4>Stack</h4>
-            <ul class="tags"><li>Go</li><li>SQLite (WAL · FTS5)</li><li>WebDAV</li><li>Argon2id</li><li>Vanilla JS (빌드 없음)</li><li>Android</li></ul>
-            <p class="note">개발 중인 개인 프로젝트로 저장소는 비공개입니다</p>
+            <ul class="tags"><li>Go</li><li>SQLite (WAL · FTS5)</li><li>WebDAV</li><li>Argon2id</li><li>Vanilla JS (빌드 없음)</li><li>Android (Kotlin)</li></ul>
+            <p class="note">개인 프로젝트로 저장소는 비공개입니다</p>
           </section>
         </div>
         <details class="more" data-sub="구조 · 화면">
@@ -393,6 +396,7 @@
               <li>빌드 도구 없이 순수 HTML · CSS · ES 모듈로 만든 파일 UI 5탭 (파일 · 사진 · 공유 · 휴지통 · 웹)</li>
               <li>사진 탭은 촬영 연 · 월 타임라인과 오른쪽 연 · 월 스크롤, 썸네일은 서버에서 재인코딩</li>
               <li>데스크톱은 왼쪽 메뉴, 모바일은 하단 5탭으로 반응형 전환</li>
+              <li>관리 UI 8메뉴 (상태 · 사용자 · 기기 · 웹 · 지역 설정 · 외부 공개 · 감사 로그 · 설정), 1회용 주소로만 진입</li>
             </ul></section>
             <section><h4>사진 탭</h4><figure class="more__shot"><img src="assets/img/phonenas-photos.jpg" alt="PhoneNAS 사진 탭. 2026년 12월로 묶인 사진 격자와 오른쪽 연월 스크롤이 보인다" width="1280" height="800" loading="lazy"></figure></section>
           </div>
@@ -534,7 +538,7 @@
     </ul>
     <div class="contact__foot">
       <span>© 2026 임규현 Lim Kyu Hyeon</span>
-      <a href="assets/LimKyuHyeon_Portfolio.pdf?v=24" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
+      <a href="assets/LimKyuHyeon_Portfolio.pdf?v=25" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
@@ -542,6 +546,6 @@
 
 <a class="totop" href="#top" aria-label="맨 위로 올라가기"><i aria-hidden="true">↑</i></a>
 
-<script src="assets/js/main.js?v=24"></script>
+<script src="assets/js/main.js?v=25"></script>
 </body>
 </html>
