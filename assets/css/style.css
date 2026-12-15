@@ -172,6 +172,9 @@ i { font-style: normal; }
 .case__media img { width: 100%; border-radius: clamp(5px, 0.6vw, 8px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -30px rgba(0, 0, 0, 0.85); }
 .case__media figcaption { margin-top: 10px; font-size: 12.5px; color: var(--mute); }
 /* 두 그림의 가로세로 비율(1022×555, 940×674)대로 칸 너비를 나눠 높이가 똑같이 맞게 */
+.case__media--device { display: grid; grid-template-columns: 3.46fr 1fr; gap: clamp(14px, 1.7vw, 24px); align-items: start; }
+.more__wide { grid-column: 1 / -1; }
+.more__shot img { width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); }
 .case__media--two { display: grid; grid-template-columns: 1.8414fr 1.3947fr; gap: clamp(14px, 1.7vw, 24px); align-items: start; }
 .case__media--one { max-width: 560px; }
 .case__media--kpi { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(18px, 2.4vw, 34px); align-items: center; }
@@ -446,3 +449,6 @@ html.pdf .contact__grid { margin-top: 24px; }
 html.pdf .contact__grid li { padding-top: 18px; padding-bottom: 18px; }
 html.pdf :is(figure, img, .case__head, .case__media, .case__lead, .case__cols, .fixes li, .list li, .rows li, .kpis, .diagram, .more__grid, .contact, .tbl) { break-inside: avoid; }
 html.pdf :is(h2, h3, h4, .case__head, .tbl__label) { break-after: avoid; }
+html.pdf .case__media--device { width: 58%; }
+html.pdf .more__grid:has(.more__wide) { break-inside: auto; }
+html.pdf .more__shot { max-width: 420px; }

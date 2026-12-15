@@ -18,7 +18,7 @@
       var label = (no ? no.textContent + ' — ' : '') + (name ? name.textContent : '');
       var body = c.querySelector('.case__cols'), more = c.querySelector('.more');
       if (body) body.setAttribute('data-title', label);
-      if (more) more.setAttribute('data-title', label + ' · 성과 · 협업 · 배경');
+      if (more) more.setAttribute('data-title', label + ' · ' + (more.getAttribute('data-sub') || '성과 · 협업 · 배경'));
     });
     slice.call(document.querySelectorAll('body [class]')).forEach(function (el) { el.classList.add('in'); });
   }

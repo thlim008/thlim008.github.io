@@ -12,7 +12,7 @@
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=23">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf?v=23" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
+      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf?v=24" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
     </nav>
   </div>
 </header>
@@ -316,48 +316,17 @@
         <dl class="case__meta">
           <div><dt>기간</dt><dd>2026.12 — 진행 중</dd></div>
           <div><dt>인원</dt><dd>1명 (개인)</dd></div>
-          <div><dt>진행</dt><dd>Go 코어 완료 · UI 개발 중</dd></div>
+          <div><dt>진행</dt><dd>Go 코어 · 파일 UI 완료</dd></div>
         </dl>
       </header>
 
-      <div class="case__media">
-        <figure class="diagram" aria-label="PhoneNAS 구조: 호스트 앱이 내부 브리지로 Go 코어를 제어하고, Go 코어는 SQLite와 파일 저장소를 관리한다">
-          <div class="diagram__node">
-            <span class="diagram__kicker">Host App</span>
-            <strong>Android APK · PC 트레이</strong>
-            <span>프로세스 감시 · 재시작<br>관리 주소 발급</span>
-          </div>
-          <div class="diagram__link">
-            <span>제어 요청 <i aria-hidden="true">→</i></span>
-            <em>127.0.0.1 내부 브리지</em>
-            <span><i aria-hidden="true">←</i> 상태 · 응답</span>
-          </div>
-          <div class="diagram__node diagram__node--me">
-            <span class="diagram__kicker">담당 영역</span>
-            <strong>Go 코어</strong>
-            <span>순수 Go 단일 바이너리</span>
-            <ul>
-              <li>리스너 6개 분리 (파일 · 웹 · 관리 · 브리지)</li>
-              <li>인증 · 저장소 · 색인 · WebDAV</li>
-              <li>보안 테스트 25종 선작성</li>
-            </ul>
-          </div>
-          <div class="diagram__link">
-            <span>파일 · 메타데이터 <i aria-hidden="true">→</i></span>
-            <em>SQLite (WAL) · FTS5</em>
-            <span><i aria-hidden="true">←</i> 색인 · 검색</span>
-          </div>
-          <div class="diagram__node">
-            <span class="diagram__kicker">Storage</span>
-            <strong>DB · 파일 저장소</strong>
-            <span>쓰기 연결 1 + 읽기 풀 4<br>DB와 저장소 경로 분리</span>
-          </div>
-          <figcaption>외부 접속 여부를 IP가 아니라 들어온 리스너로 판단</figcaption>
-        </figure>
+      <div class="case__media case__media--device">
+        <figure><img src="assets/img/phonenas-files.jpg" alt="PhoneNAS 파일 탭 데스크톱 화면. 왼쪽 메뉴에 파일, 사진, 공유, 휴지통, 웹이 있고 폴더 목록과 검색창이 보인다" width="1280" height="800" loading="lazy"><figcaption>파일 탭 · 데스크톱</figcaption></figure>
+        <figure><img src="assets/img/phonenas-mobile.jpg" alt="PhoneNAS 모바일 화면. 하단에 파일, 사진, 공유, 휴지통, 웹 5개 탭이 있다" width="780" height="1688" loading="lazy"><figcaption>모바일 · 하단 5탭</figcaption></figure>
       </div>
 
       <div class="case__body">
-        <p class="case__lead">중고 Android 폰(또는 PC) 한 대를 파일 NAS · 웹 서버 · 필요할 때만 여는 관리 서버로 쓰는 프로그램입니다. 외부 접속 여부를 IP로 추측하지 않고 어느 리스너로 들어왔는지로 판단하도록 리스너 6개를 분리했고, 보안 테스트 25종을 먼저 작성한 뒤 하나씩 통과시키는 방식으로 Go 코어를 완성했고, 지금은 웹 UI를 만들고 있습니다.</p>
+        <p class="case__lead">중고 Android 폰(또는 PC) 한 대를 파일 NAS · 웹 서버 · 필요할 때만 여는 관리 서버로 쓰는 프로그램입니다. 외부 접속 여부를 IP로 추측하지 않고 어느 리스너로 들어왔는지로 판단하도록 리스너 6개를 분리했고, 보안 테스트 25종을 먼저 작성한 뒤 하나씩 통과시키는 방식으로 Go 코어와 파일 UI 5탭을 완성했고, 지금은 관리 화면을 만들고 있습니다.</p>
         <div class="case__cols">
           <section>
             <h4>문제 해결</h4>
@@ -378,10 +347,56 @@
               <li><b>기기 보호</b>접속 시각 · 일반 로그는 배치 커밋해 eMMC 쓰기 절감, 보안 이벤트만 즉시 기록</li>
             </ul>
             <h4>Stack</h4>
-            <ul class="tags"><li>Go</li><li>SQLite (WAL · FTS5)</li><li>WebDAV</li><li>Argon2id</li><li>Android</li></ul>
+            <ul class="tags"><li>Go</li><li>SQLite (WAL · FTS5)</li><li>WebDAV</li><li>Argon2id</li><li>Vanilla JS (빌드 없음)</li><li>Android</li></ul>
             <p class="note">개발 중인 개인 프로젝트로 저장소는 비공개입니다</p>
           </section>
         </div>
+        <details class="more" data-sub="구조 · 화면">
+          <summary><span>전체 내용 보기</span><i aria-hidden="true"></i></summary>
+          <div class="more__grid">
+            <section class="more__wide"><h4>시스템 구조</h4>
+          <figure class="diagram" aria-label="PhoneNAS 구조: 호스트 앱이 내부 브리지로 Go 코어를 제어하고, Go 코어는 SQLite와 파일 저장소를 관리한다">
+            <div class="diagram__node">
+              <span class="diagram__kicker">Host App</span>
+              <strong>Android APK · PC 트레이</strong>
+              <span>프로세스 감시 · 재시작<br>관리 주소 발급</span>
+            </div>
+            <div class="diagram__link">
+              <span>제어 요청 <i aria-hidden="true">→</i></span>
+              <em>127.0.0.1 내부 브리지</em>
+              <span><i aria-hidden="true">←</i> 상태 · 응답</span>
+            </div>
+            <div class="diagram__node diagram__node--me">
+              <span class="diagram__kicker">담당 영역</span>
+              <strong>Go 코어</strong>
+              <span>순수 Go 단일 바이너리</span>
+              <ul>
+                <li>리스너 6개 분리 (파일 · 웹 · 관리 · 브리지)</li>
+                <li>인증 · 저장소 · 색인 · WebDAV</li>
+                <li>보안 테스트 25종 선작성</li>
+              </ul>
+            </div>
+            <div class="diagram__link">
+              <span>파일 · 메타데이터 <i aria-hidden="true">→</i></span>
+              <em>SQLite (WAL) · FTS5</em>
+              <span><i aria-hidden="true">←</i> 색인 · 검색</span>
+            </div>
+            <div class="diagram__node">
+              <span class="diagram__kicker">Storage</span>
+              <strong>DB · 파일 저장소</strong>
+              <span>쓰기 연결 1 + 읽기 풀 4<br>DB와 저장소 경로 분리</span>
+            </div>
+            <figcaption>외부 접속 여부를 IP가 아니라 들어온 리스너로 판단</figcaption>
+          </figure>
+            </section>
+            <section><h4>화면</h4><ul class="list">
+              <li>빌드 도구 없이 순수 HTML · CSS · ES 모듈로 만든 파일 UI 5탭 (파일 · 사진 · 공유 · 휴지통 · 웹)</li>
+              <li>사진 탭은 촬영 연 · 월 타임라인과 오른쪽 연 · 월 스크롤, 썸네일은 서버에서 재인코딩</li>
+              <li>데스크톱은 왼쪽 메뉴, 모바일은 하단 5탭으로 반응형 전환</li>
+            </ul></section>
+            <section><h4>사진 탭</h4><figure class="more__shot"><img src="assets/img/phonenas-photos.jpg" alt="PhoneNAS 사진 탭. 2026년 12월로 묶인 사진 격자와 오른쪽 연월 스크롤이 보인다" width="1280" height="800" loading="lazy"></figure></section>
+          </div>
+        </details>
       </div>
     </article>
 
@@ -519,7 +534,7 @@
     </ul>
     <div class="contact__foot">
       <span>© 2026 임규현 Lim Kyu Hyeon</span>
-      <a href="assets/LimKyuHyeon_Portfolio.pdf?v=23" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
+      <a href="assets/LimKyuHyeon_Portfolio.pdf?v=24" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
@@ -527,6 +542,6 @@
 
 <a class="totop" href="#top" aria-label="맨 위로 올라가기"><i aria-hidden="true">↑</i></a>
 
-<script src="assets/js/main.js?v=23"></script>
+<script src="assets/js/main.js?v=24"></script>
 </body>
 </html>
