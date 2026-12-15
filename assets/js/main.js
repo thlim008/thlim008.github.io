@@ -52,7 +52,7 @@
     el.style.setProperty('--i', i);
     el.classList.add('in');
     slice.call(el.querySelectorAll('[data-count]')).forEach(function (n) { countUp(n, i * 100 + 200); });
-    setTimeout(function () { el.style.removeProperty('--i'); }, 1400 + i * 100);
+    setTimeout(function () { el.style.removeProperty('--i'); }, 700 + i * 50);
   }
 
   if (!hasIO) {
@@ -63,7 +63,7 @@
       vis.sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
       vis = vis.filter(function (el) { return !el.classList.contains('in'); });
       vis.forEach(function (el, i) { show(el, Math.min(i, 5)); });
-    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.05 });
+    }, { rootMargin: '0px 0px 12% 0px', threshold: 0 });
     // 위로 올라가서 화면 아래로 완전히 벗어난 요소는 다시 숨겨, 내려올 때마다 등장 효과가 나오게
     var reset = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
