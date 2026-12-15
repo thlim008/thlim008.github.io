@@ -12,7 +12,7 @@
 <script>document.documentElement.className += " js";</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=22">
+<link rel="stylesheet" href="assets/css/style.css?v=23">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf?v=22" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
+      <a class="nav__pdf" href="assets/LimKyuHyeon_Portfolio.pdf?v=23" download="임규현_포트폴리오.pdf">PDF<i aria-hidden="true">↓</i></a>
     </nav>
   </div>
 </header>
@@ -151,7 +151,7 @@
               <li><p>관리자 두 명이 서로를 동시에 비활성화하면 관리자 0명이 되는 문제</p><p>PostgreSQL advisory lock으로 관리자 수 변경을 순서대로 처리, 격리 DB 동시성 재현 시험으로 검증</p></li>
               <li><p>배정 해제와 ‘건너뜀’이 겹치면 끝난 배정에 과업이 남는 문제</p><p>배정·과업 잠금 순서를 통일하고 잠금 강도를 낮춰(FOR NO KEY UPDATE) 교착(Deadlock) 없이 해결</p></li>
               <li><p>알림이 많이 쌓이거나 응답이 늦게 오면 새 알림이 사라짐</p><p>커서(Cursor) 기반 이어받기 + 요청 순번으로 최신 응답만 반영해 실시간 알림 유실 방지</p></li>
-              <li><p>LoRa 무선 구간에서 센서 값이 빠져도 서버가 알 수 없던 문제</p><p>센서 노드 송신 순번을 함께 받아 건너뛴 순번을 누락으로 기록, 순번이 줄면 노드 재시작으로 보고 기준만 재설정</p></li>
+              <li><p>LoRa 무선 구간에서 센서 프레임이 약 15% 유실되는 문제</p><p>실측으로 원인을 좁혀 프리앰블 길이를 4에서 7로 늘리고 게이트웨이 수신부를 개선</p></li>
             </ol>
           </section>
           <section>
@@ -160,7 +160,7 @@
               <li><b>서버</b>Spring Boot REST API · WebSocket 실시간 알림, 역할 기반 권한 · 병동 경계, 동시 처리 잠금</li>
               <li><b>테스트</b>격리 DB 동시성 재현 시험 14건 + 푸시 전 자동 테스트 700여 개로 회귀 차단</li>
               <li><b>디버깅</b>코드 리뷰 지적 사항 반영 (권한 · 동시성 · 데이터 무결성 수십 건)</li>
-              <li><b>연동</b>LoRa 센서 노드–ESP32 게이트웨이, OpenRouter · Gemini 기반 분석 챗봇</li>
+              <li><b>하드웨어</b>압력 노드 송신 순서 재설계(버스트 → 재전송 → 묶음 → ACK), 주변 노드 레이더 2대 · TOF 측정 안정화, 게이트웨이 앱 대기열 DB 잠금으로 미들웨어 중단 해결</li>
               <li><b>화면</b>병동 현황 · 침상 상세 · 케어 보드 · 알림 이력 화면, 사건 리플레이, 엑셀/PDF 보고서</li>
             </ul>
             <h4>Stack</h4>
@@ -519,7 +519,7 @@
     </ul>
     <div class="contact__foot">
       <span>© 2026 임규현 Lim Kyu Hyeon</span>
-      <a href="assets/LimKyuHyeon_Portfolio.pdf?v=22" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
+      <a href="assets/LimKyuHyeon_Portfolio.pdf?v=23" download="임규현_포트폴리오.pdf">PDF로 저장 ↓</a>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
@@ -527,6 +527,6 @@
 
 <a class="totop" href="#top" aria-label="맨 위로 올라가기"><i aria-hidden="true">↑</i></a>
 
-<script src="assets/js/main.js?v=22"></script>
+<script src="assets/js/main.js?v=23"></script>
 </body>
 </html>
