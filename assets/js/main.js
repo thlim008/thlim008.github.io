@@ -55,6 +55,18 @@
     setTimeout(function () { el.style.removeProperty('--i'); }, 700 + i * 50);
   }
 
+  // 첫 화면에 걸친 요소는 효과 없이 처음부터 보이게 (빈 화면 방지)
+  if (!pdf) {
+    root.classList.add('instant');
+    var vh = window.innerHeight || root.clientHeight;
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) el.classList.add('in');
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('instant'); }); });
+  }
+  window.__pfReady = true;
+
   if (!hasIO) {
     items.forEach(function (el) { el.classList.add('in'); });
   } else {

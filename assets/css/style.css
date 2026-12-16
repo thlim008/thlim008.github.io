@@ -8,8 +8,8 @@
   --line-2: rgba(255, 255, 255, 0.18);
   --text: #f2f1ed;
   --soft: #c2c1bb;
-  --mute: #a19f99;
-  --dim: #8b8a84;
+  --mute: #b4b2ab;
+  --dim: #9e9c96;
   --accent: #ff5a36;
   --ease: cubic-bezier(.16, 1, .3, 1);
   --wrap: 1360px;
@@ -452,3 +452,4 @@ html.pdf :is(h2, h3, h4, .case__head, .tbl__label) { break-after: avoid; }
 html.pdf .case__media--device { width: 58%; }
 html.pdf .more__grid:has(.more__wide) { break-inside: auto; }
 html.pdf .more__shot { max-width: 420px; }
+html.instant *, html.instant *::before, html.instant *::after { transition: none !important; }
